@@ -536,12 +536,12 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
     <div class="hero">
       <div class="hero-main glass rise">
         <p class="eyebrow">Phần mềm văn phòng · Chạy ngoại tuyến</p>
-        <h1>Văn bản hành chính <span class="g">nhanh, đúng, an toàn</span></h1>
-        <p class="lead">Bộ công cụ giúp cán bộ, viên chức số hóa tài liệu scan và soạn văn bản đúng thể thức Nghị định 30/2020/NĐ-CP ngay trên máy tính của mình, không gửi tài liệu ra ngoài.</p>
+        <h1>Bộ công cụ văn phòng <span class="g">nhanh hơn, chuẩn hơn, an toàn hơn</span></h1>
+        <p class="lead">Tập hợp các phần mềm tiện ích được phát triển từ nhu cầu công việc thực tế, giúp cán bộ, viên chức số hóa tài liệu, xử lý PDF, soạn thảo văn bản, quản lý dữ liệu và tự động hóa các nghiệp vụ văn phòng. Hoạt động trực tiếp trên máy tính, ưu tiên bảo mật dữ liệu nội bộ và tối ưu hiệu quả công việc.</p>
         <div class="badges">
-          <div class="badge"><b>29</b><span>công cụ PDF tích hợp sẵn</span></div>
+          <div class="badge"><b>100%</b><span>chạy ngoại tuyến</span></div>
           <div class="badge"><b>0 đ</b><span>miễn phí cho cộng đồng</span></div>
-          <div class="badge"><b>NĐ 30</b><span>chuẩn thể thức văn bản</span></div>
+          <div class="badge"><b>NĐ 30</b><span>hỗ trợ chuẩn hóa văn bản hành chính</span></div>
         </div>
         <div class="cta">
           <a class="btn primary" href="#tai-ve">Tải NQG-PDF</a>
@@ -971,7 +971,7 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
     <div class="bar glass">
       <div><b style="color:var(--ink)">NQG Software Hub</b> · Tác giả: Nguyễn Quang Giàu</div>
       <nav><a href="https://admin-vn.github.io/">Trang chủ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#tai-ve">Tải về</a><a href="#nqg-pdf">Bên trong NQG-PDF</a><a href="#ung-ho">Ủng hộ, liên hệ</a></nav>
-      <div class="nq-stats" id="nqStats"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Lượt xem: <b id="nqViews">…</b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Lượt tải: <b id="nqDl">…</b></span></div>
+      <div class="nq-stats" id="nqStats"></div>
     </div>
   </footer>
 </div>
@@ -1029,21 +1029,37 @@ window.addEventListener('scroll',f,{passive:true});f()})();</script>
 </style>
 <style>
 .nq-stats{display:flex;gap:10px;flex-wrap:wrap;width:100%;justify-content:center}
-.nq-stats span{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-weight:600;color:#3a1fb0;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#6366f1,#d946ef,#06b6d4) border-box}
-.nq-stats b{font-family:var(--f-mono);color:#141327}
-.nq-stats svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nq-stats .st{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:#fff;border:1px solid #dfe3ee;box-shadow:0 2px 8px -4px rgba(15,23,42,.15);font-size:14px;color:#334155;font-weight:600;white-space:nowrap}
+.nq-stats b{font-family:var(--f-mono,ui-monospace,monospace);color:#1d4ed8;font-weight:700}
+.nq-stats i{width:4px;height:4px;border-radius:50%;background:#cbd5e1;display:inline-block}
+.nq-stats .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.nq-stats svg{width:15px;height:15px;fill:none;stroke:#2563eb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:480px){.nq-stats .st{font-size:13px;padding:6px 12px}}
 </style>
 <script>
 (function(){
-  var fmt=function(n){return Number(n).toLocaleString('vi-VN')};
-  var v=document.getElementById('nqViews'),d=document.getElementById('nqDl');
-  var k='nqg-seen-nqg-pdf',seen=false;try{seen=sessionStorage.getItem(k)}catch(e){}
-  fetch('https://api.counterapi.dev/v1/admin-vn-github-io/nqg-pdf'+(seen?'':'/up')).then(function(r){return r.json()}).then(function(j){
-    if(j&&j.count!=null){v.textContent=fmt(j.count);try{sessionStorage.setItem(k,'1')}catch(e){}}else throw 0;
-  }).catch(function(){v.parentNode.style.display='none'});
-  fetch('https://api.github.com/repos/admin-vn/nqg-pdf/releases?per_page=100').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
-    var t=0;a.forEach(function(x){(x.assets||[]).forEach(function(s){t+=s.download_count||0})});d.textContent=fmt(t);
-  }).catch(function(){d.parentNode.style.display='none'});
+  var box=document.getElementById('nqStats'); if(!box) return;
+  var NS='nqg-hub-admin-vn', API='https://api.counterapi.dev/v1/'+NS+'/';
+  var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value};
+  var Y=g('year'),M=g('month'),D=g('day');
+  var keys={d:Y+M+D,m:Y+M,y:Y};
+  var fmt=function(n){return Number(n||0).toLocaleString('vi-VN')};
+  var cal='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  box.innerHTML='<span class="st"><span class="live" aria-hidden="true"></span>Hôm nay: <b id="sv-d">…</b> xem <i></i> <b id="sd-d">…</b> tải</span>'+
+    '<span class="st">'+cal+'Tháng '+(+M)+': <b id="sv-m">…</b> xem <i></i> <b id="sd-m">…</b> tải</span>'+
+    '<span class="st">'+cal+'Năm '+Y+': <b id="sv-y">…</b> xem <i></i> <b id="sd-y">…</b> tải</span>';
+  var hit=function(kind,up){return Promise.all(['d','m','y'].map(function(k){
+      return fetch(API+kind+'-'+keys[k]+(up?'/up':'')).then(function(r){return r.ok?r.json():{count:0}}).then(function(j){
+        var e=document.getElementById('s'+kind+'-'+k); if(e) e.textContent=fmt(j&&j.count);});
+    }))};
+  var seen=false; try{seen=sessionStorage.getItem('nqg-seen-'+keys.d)}catch(e){}
+  hit('v',!seen).then(function(){try{sessionStorage.setItem('nqg-seen-'+keys.d,'1')}catch(e){}}).catch(function(){box.style.display='none'});
+  hit('d',false).catch(function(){});
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href*="/releases/"]'); if(!a) return;
+    ['d','m','y'].forEach(function(k){try{fetch(API+'d-'+keys[k]+'/up',{keepalive:true})}catch(e){}});
+  });
 })();
 </script>
 <style>
@@ -1053,6 +1069,12 @@ window.addEventListener('scroll',f,{passive:true});f()})();</script>
 @media (max-width:700px){#cd-1 .kpis{grid-template-columns:1fr}}
 </style>
 <style>.st-more blockquote{text-align:justify!important;text-justify:inter-word;hyphens:none}</style>
+<style>
+/* canh đều toàn bộ chữ nội dung */
+main p,main li,main blockquote,.gt-vals p,.gt-feats li,.pt-list,.st-more blockquote,.hero .lead{text-align:justify!important;text-justify:inter-word;hyphens:none}
+.dl-info p{text-align:left!important}
+@media (max-width:700px){main p,main li,main blockquote,.gt-vals p,.gt-feats li{text-align:justify!important}}
+</style>
 
 </body>
 </html>
