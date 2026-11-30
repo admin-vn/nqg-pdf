@@ -510,6 +510,11 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
  .hero-main .badges .badge b{min-width:72px}
 }
 #ung-ho .support{align-items:center}#ung-ho .contact{align-self:center;padding:20px 22px!important;gap:10px}#ung-ho .donate{padding:20px 22px!important}
+
+/* giá trị cốt lõi: các ô cao bằng nhau, tiêu đề cùng chiều cao để phần mô tả thẳng hàng */
+.gt-vals>div{grid-template-rows:auto 3.9em 1fr;align-content:stretch}
+.gt-vals b{display:flex;align-items:flex-start}
+@media (max-width:640px){.gt-vals>div{grid-template-rows:auto auto 1fr}}
 </style>
 
 <div class="wrap">
