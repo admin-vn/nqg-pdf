@@ -1,1165 +1,701 @@
 <!doctype html>
 <html lang="vi">
 <head>
+<!-- NQG-PDF 1.1.0 Pro - Tác giả: Nguyễn Quang Giàu -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<script>document.documentElement.className+=" js"</script>
+<title>NQG-PDF 1.1.0 Pro - Phần mềm OCR tiếng Việt, chuyển PDF, ảnh scan sang Word, Excel miễn phí</title>
+<meta name="description" content="NQG-PDF: phần mềm OCR tiếng Việt miễn phí, chuyển PDF và ảnh scan sang Word, Excel có thể chỉnh sửa, chuẩn hóa văn bản hành chính theo Nghị định 30/2020/NĐ-CP, 29 công cụ xử lý PDF, chạy trên máy tính Windows.">
+<meta name="keywords" content="phần mềm OCR tiếng Việt, chuyển PDF sang Word, chuyển ảnh scan sang Word, chuyển PDF sang Excel, phần mềm xử lý PDF miễn phí, phần mềm văn bản hành chính, chuẩn hóa văn bản Nghị định 30">
 <meta name="author" content="Nguyễn Quang Giàu">
-<link rel="icon" href="nqgpdf.webp" type="image/webp">
-<title>NQG-PDF 1.1.0 Pro (bản demo)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1f4d">
+<link rel="canonical" href="https://admin-vn.github.io/nqg-pdf/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="nqgpdf.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NQG Software Hub">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="NQG-PDF 1.1.0 Pro - Biến tài liệu scan thành văn bản Word chuyên nghiệp">
+<meta property="og:description" content="OCR tiếng Việt, chuyển PDF và ảnh scan sang Word, Excel; chuẩn hóa văn bản theo Nghị định 30; 29 công cụ PDF. Miễn phí, xử lý trên máy tính.">
+<meta property="og:url" content="https://admin-vn.github.io/nqg-pdf/">
+<meta property="og:image" content="https://admin-vn.github.io/nqg-pdf/og-nqgpdf.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"NQG-PDF","softwareVersion":"1.1.0 Pro","datePublished":"2026-11-30","operatingSystem":"Windows 10, Windows 11 (64-bit)","applicationCategory":"BusinessApplication","memoryRequirements":"4 GB (khuyến nghị 8 GB)","storageRequirements":"1 GB","inLanguage":"vi","url":"https://admin-vn.github.io/nqg-pdf/","downloadUrl":"https://github.com/admin-vn/nqg-pdf/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"author":{"@type":"Person","name":"Nguyễn Quang Giàu"},"description":"Phần mềm OCR tiếng Việt, chuyển PDF và ảnh scan sang Word, Excel, chuẩn hóa văn bản hành chính theo Nghị định 30/2020/NĐ-CP."},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NQG Software Hub","item":"https://admin-vn.github.io/"},{"@type":"ListItem","position":2,"name":"NQG-PDF","item":"https://admin-vn.github.io/nqg-pdf/"}]}
+]}
+</script>
 <style>
-/* Bố cục: một trang cuộn; nền sóng màu cố định phía sau, các khối kính mờ (glass) nổi trên nền; menu dính trên cùng */
 :root{
-  --bg:#f7f7fb; --ink:#141327; --muted:#56546f; --line:rgba(20,19,39,.09);
-  --glass:rgba(255,255,255,.62); --glass-2:rgba(255,255,255,.82); --glass-line:rgba(255,255,255,.75);
-  --accent:#4a29db; --accent-2:#0f9fb3; --pink:#d14fb6; --ok:#0e8a5f; --bad:#c0392b; --night:#16152a;
-  --f-head:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  --r:22px;
+  --navy:#0b1f4d;--navy-2:#122a66;--royal:#2554e8;--royal-d:#1b43c4;--royal-l:#e8eefe;
+  --ink:#0f172a;--text:#334155;--muted:#5b6478;--line:#e2e8f0;--line-2:#c7d2fe;--bg:#f5f7fb;--white:#fff;
+  --r:16px;--r-lg:24px;--sh:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.18);
+  --sh-lg:0 2px 4px rgba(15,23,42,.04),0 24px 48px -24px rgba(11,31,77,.35);
+  --f:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-head);font-size:16px;line-height:1.6;position:relative;z-index:0}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:url("bg.jpg") center/cover no-repeat,var(--bg)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.9)}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:10px}
-.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.glass{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--r);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -22px rgba(40,17,149,.28)}
-@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
-@media (prefers-reduced-motion:no-preference){.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;padding-block:12px}
-.nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 14px;border-radius:18px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#6443ff,#281195);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;letter-spacing:.03em;box-shadow:0 6px 16px rgba(74,41,219,.35)}
-.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;line-height:1}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-.nav ul a{display:block;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:12px}
-.nav ul a:hover{background:rgba(74,41,219,.09);color:var(--accent)}
-
-.hero{padding-block:44px 30px;display:grid;grid-template-columns:1.25fr .9fr;gap:22px;align-items:stretch}
-.hero-main{padding:40px;display:grid;gap:22px;align-content:start;min-width:0}
-.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);font-weight:600;margin:0}
-h1{font-size:clamp(2.3rem,5.4vw,4.1rem);line-height:1.04;letter-spacing:-.04em;font-weight:900;margin:0;text-wrap:balance}
-h1 .g{background:linear-gradient(92deg,#4a29db 0%,#0f9fb3 55%,#d14fb6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(1.02rem,1.8vw,1.18rem);color:#2e2c47;margin:0;max-width:none}
-.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.badge{background:var(--glass-2);border:1px solid var(--glass-line);border-radius:16px;padding:14px 16px}
-.badge b{display:block;font-size:1.55rem;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent)}
-.badge span{font-size:13px;color:var(--muted);line-height:1.35;display:block}
-.author{padding:30px;display:grid;gap:16px;align-content:start;min-width:0}
-.avatar{width:84px;height:84px;border-radius:26px;background:conic-gradient(from 210deg,#4a29db,#0f9fb3,#e9d84a,#d14fb6,#4a29db);position:relative}
-.avatar::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff url(avatar.webp) center/cover no-repeat}
-.avatar{border-radius:50%!important;width:96px!important;height:96px!important}
-.brand .logo.ph{width:44px;height:44px}
-.bname b{display:block;font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.15;background:linear-gradient(90deg,#4f46e5,#9333ea 40%,#db2777 70%,#f97316);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bnShift 6s ease-in-out infinite alternate}
-.bname small{display:inline-block!important;margin-top:3px;padding:2px 8px;border-radius:999px;font-size:10.5px!important;font-weight:800!important;letter-spacing:.1em!important;color:#fff!important;background:linear-gradient(90deg,#0ea5e9,#8b5cf6)}
-@keyframes bnShift{to{background-position:100% 0}}
-@media (prefers-reduced-motion:reduce){.bname b{animation:none}}
-.logo.ph{background:url(avatar.webp) center/cover no-repeat;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 4px #a855f7}
-.author h2{margin:0;font-size:1.45rem;letter-spacing:.02em;text-transform:uppercase;font-weight:900;line-height:1.2}
-.author .unit{color:var(--muted);font-size:14.5px;margin:2px 0 0}
-.author blockquote{margin:0;padding:14px 16px;border-radius:14px;background:rgba(74,41,219,.07);color:#2e2c47;font-size:15px}
-.mini{display:grid;gap:8px;font-size:14px}
-.mini div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:7px}
-.mini div:last-child{border:0;padding:0}
-.mini span{color:var(--muted)}
-.mini b{text-align:right}
-
-section{padding-block:34px}
-.head{display:grid;gap:6px;margin-bottom:22px;max-width:none}
-h2.t{font-size:clamp(1.6rem,3.3vw,2.4rem);line-height:1.15;letter-spacing:-.03em;margin:0;font-weight:900;text-wrap:balance}
-.sub{color:var(--muted);margin:0}
-h3{margin:0;font-size:1.1rem;line-height:1.3;letter-spacing:-.01em}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f);color:var(--text);background:var(--white);font-size:16px;line-height:1.65;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:var(--royal)}
+h1,h2,h3,h4{color:var(--navy);line-height:1.2;margin:0;letter-spacing:-.02em}
 p{margin:0}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--royal);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:#8fb0ff}
+section{scroll-margin-top:78px}
+[id]{scroll-margin-top:78px}
 
-.apps{display:grid;grid-template-columns:1fr;gap:20px}
-.app{padding:26px;display:grid;gap:16px;align-content:start;text-decoration:none;color:inherit;transition:transform .25s ease,box-shadow .25s ease;min-width:0}
-.app:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 26px 50px -24px rgba(40,17,149,.45)}
-.app-top{display:flex;gap:14px;align-items:center}
-.ico{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;flex:none;color:#fff;font-weight:900;font-size:15px;letter-spacing:.02em}
-.ico.pdf{background:linear-gradient(140deg,#6443ff,#281195)}
-.ico.word{background:linear-gradient(140deg,#17a2b8,#0b5f8a)}
-.ver{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.app p{color:#3b3956;font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(74,41,219,.08);color:var(--accent)}
-.app.word .tag{background:rgba(15,159,179,.1);color:#0b6f80}
-.more{font-weight:700;font-size:14px;color:var(--accent)}
-.app.word .more{color:#0b6f80}
+/* nút */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 20px;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn-p{background:var(--royal);color:#fff;box-shadow:0 10px 22px -10px rgba(37,84,232,.85)}
+.btn-p:hover{background:var(--royal-d);transform:translateY(-1px)}
+.btn-o{background:#fff;color:var(--navy);border-color:#cbd5e1}
+.btn-o:hover{border-color:var(--royal);color:var(--royal)}
+.btn-w{background:#fff;color:var(--navy)}
+.btn-w:hover{background:#e8eefe}
+.btn-g{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-g:hover{background:rgba(255,255,255,.16)}
+.copy{font:inherit;font-size:12.5px;font-weight:600;min-height:28px;padding:4px 11px;border-radius:8px;border:1px solid var(--line-2);background:var(--royal-l);color:var(--royal);cursor:pointer;white-space:nowrap}
+.copy:hover{background:var(--royal);color:#fff}
+.copy.ok{background:#16a34a;border-color:#16a34a;color:#fff}
 
-.detail{padding:34px;display:grid;gap:26px}
-.detail-head{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;font-weight:700;text-decoration:none;font-size:15px;border:1px solid transparent;font-family:inherit;cursor:pointer}
-.btn.primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px -8px rgba(74,41,219,.6)}
-.btn.primary:hover{background:#3b1fc2}
-.btn.ghost{background:rgba(255,255,255,.85);color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.step{background:var(--glass-2);border:1px solid var(--glass-line);border-radius:18px;padding:18px;display:grid;gap:6px;align-content:start;min-width:0}
-.step .k{font-family:var(--f-mono);font-size:12px;color:var(--accent-2);font-weight:600}
-.step p{font-size:14.5px;color:var(--muted)}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.col{border-radius:18px;padding:22px;min-width:0}
-.col.them{background:rgba(255,255,255,.6);border:1px solid var(--glass-line)}
-.col.us{background:linear-gradient(160deg,rgba(100,67,255,.12),rgba(255,255,255,.88));border:1px solid rgba(100,67,255,.25)}
-.col .ttl{font-weight:800;margin-bottom:12px}
-.col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.col li{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:15px}
-.col.them li::before{content:"✕";color:var(--bad);font-weight:900}
-.col.us li::before{content:"✓";color:var(--ok);font-weight:900}
-.nd30{background:var(--night);color:#ecebf7;border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-.nd30 .eyebrow{color:#7fdbe8}
-.nd30 h3{color:#fff;font-size:1.35rem;margin:6px 0 10px}
-.nd30 p{color:#bab7d8;font-size:15px}
-.spec{width:100%;border-collapse:collapse;font-size:14px}
-.spec th,.spec td{padding:9px 10px;border-bottom:1px solid #34324d;text-align:left;vertical-align:top}
-.spec th{color:#9d99c4;font-weight:500;white-space:nowrap}
-.spec td{font-family:var(--f-mono);font-size:13px;color:#fff}
-.scroll{overflow-x:auto;min-width:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:var(--glass-2);border:1px solid var(--glass-line);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start;min-width:0}
-.card ol{margin:0;padding-left:20px;color:var(--muted);font-size:15px;display:grid;gap:4px}
-code{font-family:var(--f-mono);font-size:12.5px;background:rgba(74,41,219,.08);padding:2px 6px;border-radius:6px;color:#2a1a8a;overflow-wrap:anywhere}
-.req{width:100%;border-collapse:collapse;font-size:15px}
-.req th,.req td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+/* header */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.6);border-bottom:1px solid transparent;transition:background .25s,border-color .25s,box-shadow .25s}
+.hdr.scrolled{background:rgba(255,255,255,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line);box-shadow:0 4px 20px -14px rgba(15,23,42,.35)}
+.hdr .wrap{height:70px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand svg{width:40px;height:40px}
+.brand b{display:block;font-size:18px;font-weight:800;line-height:1.1;color:var(--navy)}
+.brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--royal)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:2px}
+.nav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:9px;text-decoration:none;color:var(--text);font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover,.nav a.on{color:var(--royal);background:var(--royal-l)}
+.nav .btn{display:none}
+.hdr .cta{margin-left:4px;letter-spacing:.02em}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--navy);border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.hdr.open .burger span{background:transparent}
+.hdr.open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.hdr.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;padding:56px 0 72px;overflow:hidden;background:radial-gradient(60% 70% at 88% 0%,rgba(37,84,232,.10),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(11,31,77,.07),transparent 70%),#fff}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,31,77,.14) 1px,transparent 1.2px);background-size:22px 22px;mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000 30%,transparent 80%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.eye{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--royal)}
+.eye::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px;flex:none}
+.hero .brandline{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--navy);letter-spacing:.04em}
+.hero h1{margin:14px 0 16px;font-size:clamp(1.95rem,3.1vw,2.8rem);line-height:1.15;font-weight:800}
+.hero h1 span{color:var(--royal)}
+.hero .lead{font-size:16.5px;color:#475569;text-align:justify;margin-bottom:22px}
+.ben{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:8px}
+.ben li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.ben .i{flex:none;width:36px;height:36px;border-radius:10px;background:var(--navy);display:grid;place-items:center}
+.ben svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ben b{font-size:15px;color:var(--navy)}
+.ben small{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta{margin-top:16px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.pic{perspective:1600px}
+.win{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);transform:rotateY(-6deg) rotateX(2deg);box-shadow:0 2px 6px rgba(11,31,77,.08),0 30px 60px -20px rgba(11,31,77,.45),0 60px 120px -40px rgba(37,84,232,.35);transition:transform .5s}
+.pic:hover .win{transform:rotateY(-3deg) rotateX(1deg)}
+.wbar{display:flex;align-items:center;gap:6px;padding:9px 13px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.wbar i{width:10px;height:10px;border-radius:50%}.wbar i:nth-child(1){background:#f87171}.wbar i:nth-child(2){background:#fbbf24}.wbar i:nth-child(3){background:#34d399}
+.wbar span{margin-left:8px;font-size:12px;font-weight:600;color:var(--muted);font-family:var(--mono)}
+.win img{width:100%;height:auto}
+
+/* section */
+.sec{padding:84px 0}
+.sec.gray{background:var(--bg)}
+.sec.dark{background:linear-gradient(165deg,var(--navy),var(--navy-2));color:#c9d5f3}
+.sec.dark h2,.sec.dark h3{color:#fff}
+.head{max-width:760px;margin-bottom:40px}
+.head.c{margin-inline:auto;text-align:center}
+.head.c .eye{justify-content:center}
+.head h2{font-size:clamp(1.65rem,3vw,2.3rem);font-weight:800;margin:12px 0 10px}
+.head p{font-size:16.5px;color:var(--muted)}
+.sec.dark .head p{color:#b9c6ee}
+.sec.dark .eye{color:#8fb0ff}
+
+/* lợi ích */
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover{border-color:var(--line-2);box-shadow:var(--sh);transform:translateY(-2px)}
+.card .ic{width:48px;height:48px;border-radius:13px;background:var(--navy);display:grid;place-items:center;margin-bottom:16px}
+.card .ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.06rem;margin-bottom:8px}
+.card p{font-size:15px;color:var(--muted)}
+
+/* OCR trước sau */
+.ocr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.ba{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh-lg);background:#e9ecf2;aspect-ratio:4/5;max-width:560px;margin-inline:auto;width:100%;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--royal);transform:translateX(-1px);pointer-events:none}
+.ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--royal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 6px 16px -4px rgba(37,84,232,.7)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:12px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.04em;pointer-events:none}
+.ba .t1{left:12px;background:rgba(15,23,42,.75);color:#fff}
+.ba .t2{right:12px;background:var(--royal);color:#fff}
+.ba-note{margin-top:10px;text-align:center;font-size:13px;color:var(--muted)}
+.hl{display:grid;gap:12px}
+.hl div{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.hl .i{flex:none;width:40px;height:40px;border-radius:11px;background:var(--royal-l);display:grid;place-items:center}
+.hl .i svg{width:21px;height:21px;fill:none;stroke:var(--royal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hl b{display:block;color:var(--navy);margin-bottom:2px}
+.hl span{font-size:14.5px;color:var(--muted)}
+
+/* quy trình */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative;counter-reset:f}
+.flow::before{content:"";position:absolute;left:12%;right:12%;top:36px;height:2px;background:repeating-linear-gradient(90deg,rgba(143,176,255,.6) 0 8px,transparent 8px 14px)}
+.st{position:relative;text-align:center;padding:0 6px}
+.st .ic{position:relative;width:72px;height:72px;margin:0 auto 18px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.st .ic svg{width:32px;height:32px;fill:none;stroke:var(--royal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st .ic::after{counter-increment:f;content:counter(f);position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--royal);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;border:2px solid var(--navy)}
+.st h3{font-size:1.06rem;margin-bottom:6px}
+.st p{font-size:14.5px;color:#b9c6ee}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.facts div{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.facts b{display:block;font-size:1.25rem;color:#fff;font-weight:800}
+.facts span{font-size:13.5px;color:#b9c6ee}
+
+/* 29 công cụ */
+.groups{display:grid;gap:26px}
+.grp h3{display:flex;align-items:center;gap:10px;font-size:1.05rem;margin-bottom:12px}
+.grp h3 small{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--royal);background:var(--royal-l);padding:2px 8px;border-radius:6px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.tools li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.3;transition:border-color .2s,transform .2s}
+.tools li:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.tools .ti{flex:none;width:32px;height:32px;border-radius:9px;background:var(--royal-l);display:grid;place-items:center}
+.tools .ti svg{width:17px;height:17px;fill:none;stroke:var(--royal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* bảo mật */
+.sec4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.sp{display:flex;gap:14px;padding:20px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.sp .i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.sp .i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp h3{font-size:1.02rem;margin-bottom:4px}
+.sp p{font-size:14.5px;color:var(--muted)}
+.sp code{font-family:var(--mono);font-size:12.5px;background:var(--bg);padding:1px 6px;border-radius:5px;color:var(--navy)}
+.sp.warn{background:#fffbeb;border-color:#fde68a}
+.sp.warn .i{background:#b45309}
+.scope{margin-top:16px;padding:16px 20px;border-radius:14px;background:var(--royal-l);border:1px solid var(--line-2);font-size:14.5px;color:var(--navy)}
+
+/* tải về */
+.dl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start}
+.dlc{border-radius:var(--r-lg);padding:30px;background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#c9d5f3;box-shadow:var(--sh-lg)}
+.dlc .top{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.dlc .top img{width:64px;height:64px;border-radius:16px;background:#fff;padding:4px}
+.dlc h3{color:#fff;font-size:1.5rem}
+.dlc .vtag{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dlc .vtag span{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#dbe4ff}
+.dlbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}
+.dlbtn a{flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;white-space:normal}
+.dlbtn a span{display:flex;align-items:center;gap:8px}
+.dlbtn small{font-family:var(--mono);font-size:12px;font-weight:500;opacity:.85}
+.files{display:grid;gap:10px}
+.file{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.file .r{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.file b{color:#fff;font-size:14px}
+.file code{display:block;margin-top:6px;font-family:var(--mono);font-size:11.5px;color:#c9d5f3;word-break:break-all}
+.dlc .copy{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.dlc .copy:hover{background:#fff;color:var(--navy)}
+.dlc .note{margin-top:14px;font-size:13px;color:#b9c6ee}
+.side{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.dl>*,.ocr>*,.hero .wrap>*,.au>*,.sec4>*,.guide>*{min-width:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.box h3{font-size:1.05rem;margin-bottom:12px}
+.req{width:100%;border-collapse:collapse;font-size:14.5px}
+.req th,.req td{text-align:left;padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .req tr:last-child th,.req tr:last-child td{border-bottom:0}
-.req th{width:38%;color:var(--muted);font-weight:600;padding-right:14px}
+.req th{font-weight:600;color:var(--muted);width:46%}
+.req td{color:var(--navy);font-weight:600}
+.cmd{display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.cmd code{flex:1;min-width:0;font-family:var(--mono);font-size:12.5px;color:var(--navy);overflow-x:auto;white-space:nowrap}
+.box p{font-size:14.5px;color:var(--muted)}
+.box ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--text);display:grid;gap:6px}
 
-.vbch{padding:30px;display:grid;grid-template-columns:1fr 1.2fr;gap:26px;align-items:start}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.feat div{background:var(--glass-2);border:1px solid var(--glass-line);border-radius:16px;padding:16px;min-width:0}
-.feat h3{font-size:1rem;margin-bottom:4px}
-.feat p{font-size:14px;color:var(--muted)}
+/* FAQ */
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.faq{max-width:860px;margin-inline:auto;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;transition:border-color .2s}
+.faq details[open]{border-color:var(--line-2);box-shadow:var(--sh)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;font-weight:600;color:var(--navy);min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--royal-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232554e8' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 20px 18px;font-size:15px;color:var(--text)}
+.faq .a p+p{margin-top:8px}
 
-.story{padding:34px;display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}
-.story .body{display:grid;gap:12px;color:#2e2c47;max-width:none}
-.motto{display:flex;flex-wrap:wrap;gap:8px}
-.motto span{font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:12px;background:var(--glass-2);border:1px solid var(--glass-line)}
+/* tác giả */
+.au{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:stretch}
+.prof{border-radius:var(--r-lg);padding:28px;text-align:center;background:#fff;border:1px solid var(--line)}
+.prof img.av{width:120px;height:120px;border-radius:50%;margin:0 auto 14px;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 24px -10px rgba(11,31,77,.45)}
+.prof h3{font-size:1.2rem}
+.prof .org{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--muted);text-decoration:none;min-height:24px}
+.prof .org img{width:22px;height:22px;border-radius:5px}
+.prof blockquote{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:14.5px;color:var(--text);text-align:left}
+.donate{border-radius:var(--r-lg);padding:24px;background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:center}
+.donate .qr{width:170px;height:auto;border-radius:12px;border:1px solid var(--line)}
+.bank{display:grid;gap:10px}
+.bank .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bank .row:last-child{border:0;padding:0}
+.bank span{font-size:13px;color:var(--muted)}
+.bank b{color:var(--navy);font-size:14.5px}
+.bank .v{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ct{border-radius:var(--r-lg);padding:24px;background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#c9d5f3;display:flex;flex-direction:column;gap:12px}
+.ct h3{color:#fff;font-size:1.1rem}
+.ct p{font-size:14.5px}
+.crow{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);text-decoration:none;color:#fff;min-height:44px}
+.crow:hover{background:rgba(255,255,255,.13)}
+.crow .i{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#0068ff;font-weight:800;font-size:12.5px;color:#fff}
+.crow b{display:block;font-size:14.5px}
+.crow small{display:block;font-size:12.5px;color:#b9c6ee}
 
-.support{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
-.donate{padding:28px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
-.qr{width:200px;max-width:100%;border-radius:18px;background:#fff;padding:10px;box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
-.bank{display:grid;gap:10px;font-size:15px;min-width:0}
-.bank > div{display:grid;gap:1px}
-.bank span{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
-.bank b{font-size:1.05rem}
-.stk{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.stk b{font-family:var(--f-mono);font-size:1.25rem;letter-spacing:.04em;color:var(--accent)}
-.copybtn{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--accent);cursor:pointer}
-.contact{padding:28px;display:grid;gap:12px;align-content:start}
-.row{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:var(--glass-2);border:1px solid var(--glass-line);text-decoration:none;color:inherit}
-a.row:hover{border-color:rgba(74,41,219,.35)}
-.row .i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex:none}
-.row small{display:block;color:var(--muted);font-size:13px}
-.row b{display:block;font-size:15px}
+/* footer */
+.ftr{background:var(--navy);color:#aebbe0;padding:56px 0 26px;font-size:15px}
+.ftr .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.ftr .brand b{color:#fff}.ftr .brand small{color:#8fb0ff}
+.ftr p{margin-top:12px;max-width:340px}
+.ftr h4{color:#fff;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ftr ul a{display:inline-block;padding:6px 0;color:#cdd8f6;text-decoration:none}
+.ftr ul a:hover{color:#fff;text-decoration:underline}
+.ftr .ver{font-family:var(--mono);font-size:13px;color:#cdd8f6}
+.ftr .bottom{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:13.5px}
+.nq-stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.nq-stats[hidden]{display:none}
+.nq-stats .st2{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);font-size:13.5px;color:#cdd8f6;font-weight:600;white-space:nowrap}
+.nq-stats b{font-family:var(--mono);color:#fff;font-weight:500}
+.nq-stats i{width:4px;height:4px;border-radius:50%;background:#64748b;display:inline-block}
+.nq-stats .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+.nq-stats svg{width:15px;height:15px;fill:none;stroke:#8fb0ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-footer{padding-block:30px 40px}
-footer .bar{padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
-footer nav{display:flex;gap:16px;flex-wrap:wrap}
-footer a{color:var(--muted);text-decoration:none;font-weight:600}
-footer a:hover{color:var(--accent)}
+/* hiệu ứng */
+@keyframes rvin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.rv{animation:rvin linear both;animation-timeline:view();animation-range:entry 0% cover 15%}}
+@supports not (animation-timeline:view()){html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}html.js .rv.in{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}.win{transform:none}}
 
-@media (max-width:960px){
-  .hero{grid-template-columns:1fr}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nd30,.vbch,.story,.support{grid-template-columns:1fr}
+/* responsive */
+@media (max-width:1180px){.nav a{padding:8px 8px;font-size:14px}.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}.au{grid-template-columns:1fr 1fr}.au .ct{grid-column:1/-1}.ftr .grid{grid-template-columns:1fr 1fr}}
+@media (max-width:1040px){
+  .burger{display:inline-flex}.hdr .cta{display:none}
+  .nav{position:fixed;left:0;right:0;top:70px;flex-direction:column;align-items:stretch;gap:2px;padding:12px 16px 20px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(15,23,42,.3);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+  .hdr.open .nav{opacity:1;visibility:visible;transform:none}
+  .hdr.open{background:#fff}
+  .nav a{padding:12px 14px;font-size:16px}
+  .nav .btn{display:inline-flex;margin-top:8px}
+  .hero .wrap,.ocr,.dl{grid-template-columns:minmax(0,1fr)}
+  .win{transform:none}.pic{perspective:none}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.flow::before{display:none}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:700px){
-  .nav ul{display:none}
-  .hero-main,.author,.detail,.vbch,.story,.donate,.contact{padding:22px}
-  .badges{gap:8px}
-  .badge{padding:12px}
-  .badge b{font-size:1.2rem}
-  .apps,.compare,.two,.feat,.steps{grid-template-columns:1fr}
-  .donate{grid-template-columns:1fr;justify-items:start}
+  .sec{padding:56px 0}.hero{padding:36px 0 52px}
+  .hero .lead{text-align:left}
+  .ben small{display:none}
+  .hero .btns .btn{flex:1 1 auto}
+  .cards4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 16px 12px;margin-inline:-16px}
+  .cards4 .card{flex:0 0 80%;scroll-snap-align:start;scroll-margin-left:16px}
+  .sec4,.guide,.au{grid-template-columns:minmax(0,1fr)}
+  .tools{grid-template-columns:1fr 1fr}
+  .dlbtn{grid-template-columns:1fr}
+  .dlc{padding:22px}
+  .donate{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .bank{width:100%}
+  .ftr .grid{grid-template-columns:minmax(0,1fr)}
 }
-
-/* 4 chuyen de */
-.topics{background:radial-gradient(120% 80% at 20% 0%,#1b2a8f 0%,#0d1240 55%,#090b26 100%);color:#e6e8ff;border-radius:22px;padding:26px;display:grid;gap:18px;border:1px solid rgba(127,219,232,.25);box-shadow:0 24px 60px -28px rgba(9,11,38,.8);min-width:0}
-.topics-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.topics-head h3{color:#fff;font-size:1.3rem;display:flex;align-items:center;gap:10px}
-.grid-ico{width:20px;height:20px;display:inline-block;background:linear-gradient(#7fdbe8,#7fdbe8) 0 0/8px 8px no-repeat,linear-gradient(#7fdbe8,#7fdbe8) 12px 0/8px 8px no-repeat,linear-gradient(#7fdbe8,#7fdbe8) 0 12px/8px 8px no-repeat,linear-gradient(#7fdbe8,#7fdbe8) 12px 12px/8px 8px no-repeat;border-radius:3px;opacity:.9}
-.pill{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;white-space:nowrap}
-.tabs{display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);overflow-x:auto}
-.tabs button{font:inherit;font-size:14.5px;font-weight:600;color:#b9bce6;background:transparent;border:1px solid transparent;border-radius:12px;padding:10px 14px;cursor:pointer;white-space:nowrap}
-.tabs button:hover{color:#fff}
-.tabs button[aria-selected="true"]{color:#fff;background:linear-gradient(180deg,rgba(100,67,255,.45),rgba(15,159,179,.25));border-color:rgba(127,219,232,.45)}
-.panel{display:grid;gap:16px}
-.panel[hidden]{display:none}
-.panel .intro{color:#c9cbef;font-size:15.5px;max-width:none}
-.panel code{background:rgba(127,219,232,.12);color:#8ff0c8}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.kpis > div{border-radius:16px;padding:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:grid;gap:3px;align-content:start;min-width:0}
-.kpis b{font-size:1.5rem;font-weight:900;color:#5ec8ff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.kpis strong{color:#fff;font-size:14.5px}
-.kpis span{color:#9a9dc9;font-size:13px;line-height:1.4}
-.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.cards4 > div{border-radius:16px;padding:16px;background:rgba(10,14,50,.55);border:1px solid rgba(255,255,255,.1);display:grid;gap:8px;align-content:start;min-width:0}
-.ct{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.no{min-width:28px;height:28px;padding:0 6px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#7fdbe8;border:1px solid rgba(127,219,232,.5);background:rgba(127,219,232,.08)}
-.ct code{font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid rgba(143,240,200,.3)}
-.cards4 h4{margin:0;color:#fff;font-size:1rem;line-height:1.3}
-.cards4 p{color:#b4b7df;font-size:14px}
-.fig{margin:0;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(5,8,30,.55);overflow:hidden}
-.fig figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;font-size:13px;color:#9a9dc9;border-bottom:1px solid rgba(255,255,255,.08)}
-.fig-body{padding:16px;overflow-x:auto}
-.fig svg{display:block;width:100%;min-width:620px;height:auto;font-family:"Be Vietnam Pro",system-ui,sans-serif}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.vs > div{border-radius:16px;padding:16px;border:1px solid rgba(255,255,255,.1);min-width:0}
-.vs .bad{background:rgba(192,57,43,.1)}
-.vs .good{background:rgba(14,138,95,.14);border-color:rgba(143,240,200,.3)}
-.vs strong{color:#fff}
-.vs ul{margin:8px 0 0;padding-left:18px;color:#c9cbef;font-size:14.5px;display:grid;gap:4px}
-@media (max-width:960px){.kpis,.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.topics{padding:18px}.kpis,.cards4,.vs{grid-template-columns:1fr}}
-
-/* tinh nang cot loi */
-.corewrap{position:relative;border-radius:22px;padding:30px;overflow:hidden;isolation:isolate;display:grid;gap:22px;border:1px solid rgba(160,170,255,.22);
-  background:
-    radial-gradient(40% 55% at 8% 0%,rgba(56,189,248,.35),transparent 70%),
-    radial-gradient(38% 50% at 95% 10%,rgba(217,70,239,.32),transparent 70%),
-    radial-gradient(45% 55% at 60% 105%,rgba(16,185,129,.28),transparent 70%),
-    radial-gradient(35% 45% at 25% 95%,rgba(251,146,60,.22),transparent 70%),
-    linear-gradient(160deg,#0b1150 0%,#0a0c33 55%,#120a2e 100%)}
-.corewrap::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(85% 85% at 50% 40%,#000,transparent);-webkit-mask-image:radial-gradient(85% 85% at 50% 40%,#000,transparent);pointer-events:none}
-.corewrap h3{position:relative;font-size:1.7rem;letter-spacing:-.02em;font-weight:900;background:linear-gradient(90deg,#ffffff,#bfe9ff 45%,#f5c2ff);-webkit-background-clip:text;background-clip:text;color:transparent;justify-self:start}
-.cores{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.core{--c:#38bdf8;--c2:#6366f1;position:relative;border-radius:20px;padding:22px;display:grid;gap:10px;align-content:start;min-width:0;overflow:hidden;
-  background:linear-gradient(155deg,color-mix(in srgb,var(--c) 30%,transparent) 0%,color-mix(in srgb,var(--c2) 16%,rgba(10,12,40,.7)) 55%,rgba(10,12,40,.82) 100%);
-  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px -22px var(--c);transition:transform .25s ease,box-shadow .25s ease}
-.core::after{content:"";position:absolute;width:160px;height:160px;right:-60px;top:-70px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,transparent),transparent 70%);pointer-events:none}
-.core:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 22px 44px -18px var(--c)}
-.core:nth-child(1){--c:#38bdf8;--c2:#2563eb}
-.core:nth-child(2){--c:#a78bfa;--c2:#7c3aed}
-.core:nth-child(3){--c:#f87171;--c2:#db2777}
-.core:nth-child(4){--c:#34d399;--c2:#0d9488}
-.core:nth-child(5){--c:#fbbf24;--c2:#ea580c}
-.core:nth-child(6){--c:#e879f9;--c2:#9333ea}
-.ck{position:relative;z-index:1;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--c),var(--c2));box-shadow:0 8px 22px -6px var(--c)}
-.ck svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.core h4{position:relative;margin:4px 0 0;color:#fff;font-size:1.08rem;line-height:1.35;font-weight:800}
-.core p{position:relative;color:#d3d6f3;font-size:14.5px;line-height:1.55}
-@media (max-width:960px){.cores{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.corewrap{padding:20px}.cores{grid-template-columns:1fr}}
-
-/* mau 4 chu de */
-.topics{position:relative;isolation:isolate;overflow:hidden;
-  background:
-    radial-gradient(38% 45% at 5% 0%,rgba(56,189,248,.32),transparent 70%),
-    radial-gradient(35% 40% at 98% 5%,rgba(167,139,250,.32),transparent 70%),
-    radial-gradient(40% 40% at 70% 100%,rgba(52,211,153,.22),transparent 70%),
-    radial-gradient(30% 35% at 15% 100%,rgba(251,146,60,.2),transparent 70%),
-    linear-gradient(160deg,#0b1150 0%,#0a0c33 55%,#120a2e 100%)}
-.topics::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(85% 70% at 50% 20%,#000,transparent);-webkit-mask-image:radial-gradient(85% 70% at 50% 20%,#000,transparent);pointer-events:none}
-.topics-head h3{background:linear-gradient(90deg,#ffffff,#bfe9ff 45%,#f5c2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#tab-1,#cd-1{--c:#38bdf8;--c2:#2563eb}
-#tab-2,#cd-2{--c:#a78bfa;--c2:#7c3aed}
-#tab-3,#cd-3{--c:#34d399;--c2:#0d9488}
-#tab-4,#cd-4{--c:#fb923c;--c2:#e11d48}
-.tabs button::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c);box-shadow:0 0 8px var(--c);vertical-align:1px}
-.tabs button[aria-selected="true"]{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c2) 40%,transparent));border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 8px 22px -10px var(--c)}
-.panel .intro b,.panel .intro strong{color:var(--c)}
-.kpis > div{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 18%,transparent),rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--c) 35%,transparent)}
-.kpis b{color:var(--c)}
-.cards4 > div{position:relative;overflow:hidden;background:linear-gradient(155deg,color-mix(in srgb,var(--c) 22%,transparent),color-mix(in srgb,var(--c2) 12%,rgba(10,12,40,.75)) 55%,rgba(10,12,40,.82));border-color:color-mix(in srgb,var(--c) 40%,transparent);transition:transform .25s ease,box-shadow .25s ease}
-.cards4 > div::after{content:"";position:absolute;width:130px;height:130px;right:-50px;top:-60px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%);pointer-events:none}
-.cards4 > div:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px var(--c)}
-.no{color:#fff;border:0;background:linear-gradient(140deg,var(--c),var(--c2));box-shadow:0 6px 16px -6px var(--c)}
-.ct code{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent)}
-.fig{border-color:color-mix(in srgb,var(--c) 35%,transparent)}
-.fig .pill{background:color-mix(in srgb,var(--c) 25%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
-
-/* huong dan cai dat */
-.guide{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:30px;display:grid;gap:20px;border:1px solid rgba(160,170,255,.22);
-  background:radial-gradient(40% 60% at 0% 0%,rgba(99,102,241,.35),transparent 70%),radial-gradient(40% 60% at 100% 100%,rgba(56,189,248,.28),transparent 70%),linear-gradient(160deg,#0b1150 0%,#0a0c33 60%,#0b0a28 100%)}
-.guide::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(80% 80% at 50% 30%,#000,transparent);-webkit-mask-image:radial-gradient(80% 80% at 50% 30%,#000,transparent)}
-.guide-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
-.guide-head h3{font-size:1.7rem;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#bfe9ff 50%,#c7d2fe);-webkit-background-clip:text;background-clip:text;color:transparent}
-.guide-head p{color:#a9aed8;font-size:14.5px}
-.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.gcard{--c:#818cf8;border-radius:20px;padding:22px;display:grid;gap:12px;align-content:start;min-width:0;background:linear-gradient(155deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(10,12,40,.8) 60%);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:inset 3px 0 0 var(--c)}
-.gcard.g2{--c:#38bdf8;box-shadow:none}
-.gcard h4{margin:0;display:flex;align-items:center;gap:10px;color:color-mix(in srgb,var(--c) 70%,#fff);font-size:1.12rem;font-weight:800}
-.gcard h4 svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.gcard ol{margin:0;padding-left:20px;display:grid;gap:10px;color:#d3d6f3;font-size:15px}
-.gcard ol b{color:#fff}
-.gcard p{color:#b4b9e4;font-size:14.5px}
-.gcard code{background:rgba(255,255,255,.08);color:#c7f9ff}
-.cmd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:rgba(3,6,24,.7);border:1px solid rgba(255,255,255,.1)}
-.cmd code{flex:1 1 260px;background:none;padding:0;color:#7dd3fc;font-size:13px}
-.cmd button{font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:9px;border:1px solid rgba(125,211,252,.45);background:rgba(56,189,248,.12);color:#bfe9ff;cursor:pointer}
-.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.specs div{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:grid;gap:2px;min-width:0}
-.specs span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8f94c4;font-weight:600}
-.specs b{color:#fff;font-size:14.5px}
-@media (max-width:960px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.guide{padding:20px}.guide-grid,.specs{grid-template-columns:1fr}}
-
-/* tro ly AI */
-.aiwrap{border-radius:22px;padding:26px;display:grid;gap:16px;background:rgba(255,255,255,.72);border:1px solid var(--glass-line);box-shadow:0 18px 40px -26px rgba(40,17,149,.35)}
-.ai-head{display:grid;gap:4px}
-.ai-head h3{font-size:1.35rem;font-weight:900;letter-spacing:-.02em}
-.ai-head p{color:var(--muted);font-size:15px}
-.ais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ai{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;min-width:0}
-.ai:hover{transform:translateY(-3px);border-color:rgba(74,41,219,.3);box-shadow:0 16px 30px -18px rgba(40,17,149,.45)}
-.ai b{display:block;font-size:16px}
-.ai small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4}
-.ai-i{width:46px;height:46px;border-radius:13px;display:grid;place-items:center}
-.ai-i svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
-.ai-i.gem{background:linear-gradient(135deg,#4f8cff,#9b6bff 55%,#e46f9a)}
-.ai-i.gem svg{fill:#fff;stroke:none}
-.ai-i.gpt{background:#10a37f}
-.ai-i.cla{background:#d97757}
-.go{color:var(--muted);font-size:18px}
-.ai-note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent-2);padding-left:10px}
-@media (max-width:860px){.ais{grid-template-columns:1fr}}
-
-/* nqg-support-fx */
-#ung-ho .row .i.dhsp{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 0 0 2px #0091dc,0 6px 14px -6px rgba(0,145,220,.6)}
-#ung-ho{position:relative;padding:30px;border-radius:30px;border:3px solid transparent;
- background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(243,236,255,.75) 50%,rgba(255,238,247,.75)) padding-box,
- conic-gradient(from var(--nqa),#0f9fb3,#6443ff,#d14fb6,#ff9a3c,#0f9fb3) border-box;animation:nqspin 9s linear infinite;
- box-shadow:0 30px 70px -30px rgba(74,41,219,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-#ung-ho .head .t{background:linear-gradient(90deg,#4a29db,#d14fb6 55%,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
-@media (max-width:640px){#ung-ho{padding:16px;border-radius:22px}}
-@media (prefers-reduced-motion:reduce){#ung-ho{animation:none}}
-
-@property --nqa{syntax:'<angle>';initial-value:0deg;inherits:false}
-#ung-ho .support>.glass{position:relative;isolation:isolate;border:3px solid transparent;
- background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(246,240,255,.86) 45%,rgba(232,250,252,.86)) padding-box,
- conic-gradient(from var(--nqa),#6443ff,#d14fb6,#ff9a3c,#0f9fb3,#6443ff) border-box;
- animation:nqspin 6s linear infinite;box-shadow:0 22px 50px -24px rgba(74,41,219,.45);transition:transform .3s,box-shadow .3s}
-#ung-ho .support>.glass:hover{transform:translateY(-4px);box-shadow:0 30px 60px -24px rgba(209,79,182,.5)}
-#ung-ho .support>.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
- background:radial-gradient(circle at 12% 15%,rgba(100,67,255,.16),transparent 45%),radial-gradient(circle at 90% 90%,rgba(15,159,179,.16),transparent 45%)}
-@keyframes nqspin{to{--nqa:360deg}}
-#ung-ho .qr{box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(100,67,255,.35),0 14px 34px -10px rgba(209,79,182,.55);animation:nqglow 3s ease-in-out infinite}
-@keyframes nqglow{50%{box-shadow:0 0 0 3px #fff,0 0 0 8px rgba(209,79,182,.4),0 18px 40px -10px rgba(100,67,255,.6)}}
-#ung-ho .stk b{background:linear-gradient(90deg,#6443ff,#d14fb6);-webkit-background-clip:text;background-clip:text;color:transparent}
-#ung-ho .copybtn{background:linear-gradient(90deg,#6443ff,#d14fb6);color:#fff;border:0;box-shadow:0 6px 16px -6px rgba(209,79,182,.6)}
-#ung-ho .contact h3{margin:0 0 4px;background:linear-gradient(90deg,#4a29db,#d14fb6,#0f9fb3);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.3rem}
-#ung-ho .row{background:rgba(255,255,255,.88);transition:transform .25s,box-shadow .25s,border-color .25s}
-#ung-ho .row:hover{transform:translateX(4px);border-color:rgba(209,79,182,.45);box-shadow:0 10px 24px -14px rgba(74,41,219,.5)}
-#ung-ho .row .i{box-shadow:0 6px 14px -6px rgba(0,0,0,.45)}
-@media (prefers-reduced-motion:reduce){#ung-ho .support>.glass,#ung-ho .qr{animation:none}}
-
-.logo.ph,.avatar{cursor:zoom-in}
-#nqlb{position:fixed;inset:0;z-index:9999;display:none;place-items:center;background:rgba(15,12,40,.78);backdrop-filter:blur(6px);cursor:zoom-out;padding:16px}
-#nqlb.on{display:grid}
-#nqlb img{max-width:min(92vw,720px);max-height:88vh;border-radius:22px;box-shadow:0 0 0 4px #fff,0 30px 80px -20px rgba(0,0,0,.7);animation:nqz .25s ease}
-@keyframes nqz{from{transform:scale(.85);opacity:0}}
-.ico.nqgi{background:none;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(74,41,219,.35))}
-
-.ptools{margin-top:22px;padding:26px;border:3px solid transparent;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(244,239,255,.88)) padding-box,conic-gradient(from var(--nqa),#6443ff,#0f9fb3,#e8590c,#d14fb6,#6443ff) border-box;animation:nqspin 8s linear infinite}
-.pt-head{display:flex;gap:16px;align-items:center;margin-bottom:18px}
-.pt-head h3{margin:0;font-size:1.3rem;background:linear-gradient(90deg,#4a29db,#d14fb6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pt-head p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
-.pt-n{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:1.7rem;font-weight:900;color:#fff;background:linear-gradient(135deg,#6443ff,#d14fb6);box-shadow:0 12px 26px -10px rgba(209,79,182,.6)}
-.pt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.pt-g{border-radius:16px;padding:14px;background:color-mix(in srgb,var(--c) 8%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
-.pt-g h4{margin:0 0 10px;font-size:14px;color:var(--c);text-transform:uppercase;letter-spacing:.06em}
-.pt-g h4 small{background:var(--c);color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;margin-left:4px}
-.pt-chips{display:flex;flex-wrap:wrap;gap:6px}
-.pt-chips span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:10px;background:#fff;border:1px solid color-mix(in srgb,var(--c) 25%,transparent);transition:transform .2s,background .2s,color .2s}
-.pt-chips span:hover{transform:translateY(-2px);background:var(--c);color:#fff}
-@media (max-width:640px){.ptools{padding:16px}}
-@media (prefers-reduced-motion:reduce){.ptools{animation:none}}
-
-#gioi-thieu .story{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start;border:3px solid transparent;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(240,247,255,.88) 50%,rgba(255,240,248,.88)) padding-box,conic-gradient(from var(--nqa),#d14fb6,#6443ff,#0f9fb3,#ff9a3c,#d14fb6) border-box;animation:nqspin 10s linear infinite}
-.st-side{display:grid;justify-items:center;text-align:center;gap:4px;padding-top:24px;position:sticky;top:90px}
-.st-ava{width:150px;height:150px;border-radius:50%;background:#fff url(avatar.webp) center/cover;box-shadow:0 0 0 4px #fff,0 0 0 7px #a855f7,0 18px 36px -14px rgba(74,41,219,.6);cursor:zoom-in;margin-bottom:8px}
-.st-side b{font-size:1.05rem;white-space:nowrap}.st-side small{white-space:nowrap;font-size:12.5px!important}.st-side small{color:var(--muted);font-size:13px;line-height:1.35}
-#gioi-thieu .motto span{background:linear-gradient(90deg,rgba(100,67,255,.12),rgba(209,79,182,.12));border-color:rgba(100,67,255,.25);color:#3a1fb0}
-@media (max-width:760px){#gioi-thieu .story{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){#gioi-thieu .story{animation:none}}
-
-.pintro{margin:8px 0 0;padding:20px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(100,67,255,.08),rgba(15,159,179,.08));border-left:5px solid #6443ff;display:grid;gap:10px;font-size:15.5px;color:#2e2c47}
-.pintro p{margin:0}.pintro b{color:var(--accent)}
-.pi-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.pi-chips span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;color:#fff;background:linear-gradient(90deg,#6443ff,#d14fb6)}
-.pi-chips span:nth-child(3n+2){background:linear-gradient(90deg,#0f9fb3,#6443ff)}
-.pi-chips span:nth-child(3n){background:linear-gradient(90deg,#e8590c,#d14fb6)}
-
-main p,main li,main blockquote{text-align:justify;text-justify:inter-word;hyphens:none}
-main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:inherit}
-
-.gt{min-width:0}
-#gioi-thieu .head .t{font-size:clamp(1.4rem,2.6vw,2rem);background:linear-gradient(90deg,#4a29db,#d14fb6 55%,#e8590c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.gt-quote{margin:4px 0 0!important;padding:14px 18px;border-radius:14px;border-left:5px solid #d14fb6;background:linear-gradient(90deg,rgba(209,79,182,.12),rgba(100,67,255,.06));font-style:italic;font-size:1.05rem;color:#3a1fb0}
-.gt-h{margin:26px 0 12px;font-size:1.2rem;color:var(--ink);display:flex;align-items:center;gap:10px}
-.gt-h::before{content:"";width:6px;height:22px;border-radius:4px;background:linear-gradient(#6443ff,#d14fb6)}
-.gt-lead{margin:-4px 0 12px;color:var(--muted)}
-.gt-vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.gt-vals>div{padding:16px;border-radius:16px;background:color-mix(in srgb,var(--c) 8%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);display:grid;gap:6px;align-content:start;transition:transform .25s,box-shadow .25s}
-.gt-vals>div:hover{transform:translateY(-4px);box-shadow:0 14px 28px -16px var(--c)}
-.gt-vals b{color:var(--c);font-size:15px;line-height:1.3}.gt-vals p{margin:0;font-size:14px;color:#3b3957;text-align:left}
-.gv-i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c)}
-.gv-i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.gt-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.gt-feats>div{padding:18px;border-radius:16px;background:#fff;border:1px solid color-mix(in srgb,var(--c) 25%,transparent);border-top:4px solid var(--c);box-shadow:0 10px 24px -18px var(--c)}
-.gt-feats h4{margin:0 0 8px;display:flex;align-items:center;gap:10px;color:var(--c);font-size:15.5px}
-.gt-feats h4 span{flex:none;width:28px;height:28px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:14px}
-.gt-feats ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14.5px;color:#2e2c47}
-.gt-feats li::marker{color:var(--c)}
-.gt-mission{margin-top:22px;padding:22px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#4a29db,#8b3fd1 55%,#d14fb6);box-shadow:0 18px 40px -20px rgba(74,41,219,.7)}
-.gt-mission h3{margin:0 0 8px;font-size:1.2rem}.gt-mission p{margin:0 0 8px}.gt-mission p:last-child{margin:0}
-
-#gioi-thieu .head .t{max-width:none;text-wrap:wrap}
-.gt-vals{grid-template-columns:repeat(5,minmax(0,1fr))}
-.gt-feats{grid-template-columns:repeat(6,minmax(0,1fr))}
-.gt-feats>div{grid-column:span 2}.gt-feats>div:nth-child(n+4){grid-column:span 3}
-.gt-feats li,.gt-vals p{text-align:left}
-@media (max-width:1100px){.gt-vals{grid-template-columns:repeat(3,minmax(0,1fr))}.gt-feats{grid-template-columns:1fr 1fr}.gt-feats>div,.gt-feats>div:nth-child(n+4){grid-column:auto}.gt-feats>div:last-child{grid-column:1/-1}}
-@media (max-width:640px){.gt-vals,.gt-feats{grid-template-columns:1fr}.st-side{position:static}}
-
-.topics{background:radial-gradient(50% 70% at 0% 0%,rgba(236,72,153,.45),transparent 70%),radial-gradient(50% 70% at 100% 100%,rgba(20,184,166,.45),transparent 70%),linear-gradient(135deg,#4c1d95 0%,#5b21b6 40%,#7e22ce 70%,#1e3a8a 100%)!important;border-color:rgba(244,114,182,.35)!important;box-shadow:0 24px 60px -28px rgba(91,33,182,.8)!important}
-.ptools2{margin-top:22px}.pt-list{margin:0;font-size:14.5px;color:#2e2c47;text-align:left!important}
-
-.guide{border:3px solid transparent!important;border-radius:26px!important;background:radial-gradient(50% 70% at 100% 0%,rgba(236,72,153,.4),transparent 70%) padding-box,radial-gradient(50% 70% at 0% 100%,rgba(20,184,166,.4),transparent 70%) padding-box,linear-gradient(135deg,#1e3a8a 0%,#4c1d95 45%,#7e22ce 80%,#9d174d 100%) padding-box,conic-gradient(from var(--nqa),#22d3ee,#a78bfa,#f472b6,#fb923c,#22d3ee) border-box!important;animation:nqspin 8s linear infinite;box-shadow:0 26px 60px -26px rgba(126,34,206,.75)}
-.gcard,.specs>div{border-radius:20px!important}
-.gcard{background:linear-gradient(155deg,color-mix(in srgb,var(--c) 30%,transparent),rgba(30,16,70,.45) 70%)!important;backdrop-filter:blur(6px)}
-.specs>div{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.25)!important}
-@media (prefers-reduced-motion:reduce){.guide{animation:none}}
-
-#gioi-thieu .gt-feats>div,#gioi-thieu .gt-feats>div:nth-child(n+4){grid-column:span 3}
-#gioi-thieu .gt-feats>div:nth-child(5){grid-column:1/-1}
-#gioi-thieu .gt-feats>div:nth-child(5){border:3px solid transparent;border-radius:20px;background:linear-gradient(135deg,#ffffff,#ecfeff 50%,#f5f3ff) padding-box,conic-gradient(from var(--nqa),#0f9fb3,#6443ff,#d14fb6,#ff9a3c,#0f9fb3) border-box;animation:nqspin 7s linear infinite;box-shadow:0 18px 40px -20px rgba(15,159,179,.6)}
-#gioi-thieu .gt-feats>div:nth-child(5) ul{display:block;columns:2;column-gap:28px}
-#gioi-thieu .gt-feats>div:nth-child(5) li{break-inside:avoid;margin-bottom:6px}
-@media (max-width:1100px){#gioi-thieu .gt-feats>div,#gioi-thieu .gt-feats>div:nth-child(n+4){grid-column:auto}#gioi-thieu .gt-feats>div:nth-child(5){grid-column:1/-1}}
-@media (max-width:640px){#gioi-thieu .gt-feats>div:nth-child(5) ul{columns:1}}
-
-.dlbox{margin-top:6px;padding:24px;border-radius:22px;color:#e8e6ff;display:grid;gap:12px;border:2px solid transparent;
- background:radial-gradient(60% 80% at 100% 0%,rgba(209,79,182,.35),transparent 70%) padding-box,linear-gradient(140deg,#1e1b6b,#3b1d9e 55%,#5b21b6) padding-box,conic-gradient(from var(--nqa),#22d3ee,#a78bfa,#f472b6,#fb923c,#22d3ee) border-box;animation:nqspin 8s linear infinite;box-shadow:0 24px 50px -24px rgba(59,29,158,.8)}
-.dl-top{display:flex;gap:18px;align-items:center}
-.dl-ico{width:92px;height:92px;flex:none;border-radius:24px;background:#fff;padding:6px;box-shadow:0 12px 30px -10px rgba(167,139,250,.8)}
-.dl-info{min-width:0}.dl-info h3{margin:0;font-size:clamp(1.5rem,3vw,2.1rem);color:#fff;letter-spacing:-.02em}
-.dl-info p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 10px;color:#c9c6f2;text-align:left!important}
-.dl-tags{display:flex;flex-wrap:wrap;gap:8px}
-.dl-tags span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#e2e0ff}
-.dl-tags .t1{font-family:var(--f-mono);color:#7dd3fc;border-color:#38bdf8}.dl-tags .t2{color:#fcd34d;border-color:#f59e0b}.dl-tags .t3{color:#86efac;border-color:#22c55e}
-.dl-main,.dl-alt{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:14px;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.dl-main{color:#fff;background:linear-gradient(90deg,#06b6d4,#6366f1 55%,#d946ef);box-shadow:0 12px 28px -10px rgba(99,102,241,.9)}
-.dl-alt{color:#e8e6ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22)}
-.dl-main:hover,.dl-alt:hover{transform:translateY(-2px)}
-.dl-main svg,.dl-alt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.dl-note{white-space:normal;line-height:1.5;margin:0;font-family:var(--f-mono);font-size:12px;color:#a5a3d6;text-align:left!important}
-@media (max-width:640px){.dl-top{flex-direction:column;align-items:flex-start}.dl-info p,.dl-note{white-space:normal}}
-@media (prefers-reduced-motion:reduce){.dlbox{animation:none}}
-
-#gioi-thieu .body>*{min-width:0}
-.dlbox{min-width:0;padding:16px 18px;gap:10px;grid-template-columns:1fr 1fr}
-.dl-top,.dl-note{grid-column:1/-1}
-.dl-ico{width:68px;height:68px;border-radius:18px;padding:4px}
-.dl-info h3{font-size:clamp(1.25rem,2.2vw,1.6rem)}
-.dl-info p{margin:2px 0 6px;font-size:14px}
-.dl-main,.dl-alt{padding:11px 12px;font-size:14.5px;min-width:0}
-@media (max-width:760px){.dlbox{grid-template-columns:1fr}}
-
-.st-more{display:grid;gap:12px;margin-top:12px;text-align:left;width:100%}
-.st-more blockquote{margin:0;padding:12px 14px;border-radius:14px;background:rgba(100,67,255,.08);font-size:14px;line-height:1.5;text-align:left!important}
-.st-more .mini{display:grid;gap:6px;font-size:13px}
-.st-more .mini div{display:grid;gap:0;border-bottom:1px dashed var(--line);padding-bottom:6px}
-.st-more .mini b{white-space:normal!important}
-.st-side{position:static!important}
-.st-more .mini span{font-size:12px}.st-more .mini b{font-size:14px!important;text-align:left}
-.hero .author{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-.hero .author .avatar{width:200px!important;height:200px!important}
-.hero .author h2{font-size:1.7rem}
-
-.hero{grid-template-columns:1fr!important;padding-block:26px 18px!important}
-.hero-main{padding:24px 30px!important;grid-template-columns:1.2fr 1fr;column-gap:28px;row-gap:12px;align-items:center}
-.hero-main>.eyebrow,.hero-main>h1{grid-column:1/-1}
-.hero-main>.lead{grid-column:1;grid-row:3}.hero-main>.cta{grid-column:1;grid-row:4}
-.hero-main>.badges{grid-column:2;grid-row:3/5;align-self:stretch}
-.hero-main h1{font-size:clamp(1.9rem,3.6vw,2.9rem);text-wrap:wrap}
-.hero-main .badges .badge{display:grid;align-content:center}
-@media (max-width:900px){.hero-main{grid-template-columns:1fr}.hero-main>*{grid-column:1!important;grid-row:auto!important}}
-
-[id]{scroll-margin-top:96px}
-.nav ul a.on{background:linear-gradient(90deg,#6443ff,#d14fb6);color:#fff!important}
-
-.nav ul{gap:8px!important}
-.nav ul a{border-radius:999px!important;padding:7px 14px!important;border:2px solid transparent;
- background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,var(--a1),var(--a2)) border-box;color:var(--a1)!important;font-weight:700;
- box-shadow:0 4px 12px -6px var(--a1);transition:transform .2s,box-shadow .2s,color .2s}
-.nav ul li:nth-child(1) a{--a1:#6443ff;--a2:#a855f7}
-.nav ul li:nth-child(2) a{--a1:#0891b2;--a2:#6366f1}
-.nav ul li:nth-child(3) a{--a1:#7c3aed;--a2:#d14fb6}
-.nav ul li:nth-child(4) a{--a1:#4f46e5;--a2:#0f9fb3}
-.nav ul li:nth-child(5) a{--a1:#e8590c;--a2:#d14fb6}
-.nav ul li:nth-child(6) a{--a1:#0e8a5f;--a2:#0f9fb3}
-.nav ul a:hover{transform:translateY(-2px);box-shadow:0 8px 18px -6px var(--a1)}
-.nav ul a.on{background:linear-gradient(90deg,var(--a1),var(--a2)) padding-box,linear-gradient(90deg,var(--a1),var(--a2)) border-box!important;color:#fff!important}
-
-@media (max-width:700px){
- .nav .bar{flex-wrap:wrap;row-gap:8px}
- .nav ul{display:flex!important;width:100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 2px 4px!important;scrollbar-width:none}
- .nav ul::-webkit-scrollbar{display:none}
- .nav ul a{white-space:nowrap;font-size:13px;padding:5px 11px!important}
- main p,main li,main blockquote{text-align:left!important}
- .hero-main .badges{grid-template-columns:1fr!important}
- .hero-main .badges .badge{display:flex!important;align-items:baseline;gap:10px}
- .hero-main .badges .badge b{min-width:72px}
-}
-#ung-ho .support{align-items:center}#ung-ho .contact{align-self:center;padding:20px 22px!important;gap:10px}#ung-ho .donate{padding:20px 22px!important}
-/* giá trị cốt lõi: các ô cao bằng nhau, tiêu đề cùng chiều cao để phần mô tả thẳng hàng */
-.gt-vals>div{grid-template-rows:auto 3.9em 1fr;align-content:stretch}
-.gt-vals b{display:flex;align-items:flex-start}
-@media (max-width:640px){.gt-vals>div{grid-template-rows:auto auto 1fr}}
+@media (max-width:420px){.flow,.facts{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.brand b{font-size:16px}}
 </style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua menu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0b1f4d"/><path d="M12 34V14l12 20V14" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 18.2A7.4 7.4 0 1 0 36.5 25v-1h-5" fill="none" stroke="#4f7dff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></symbol>
+</defs></svg>
 
-</head><body>
-<header class="xn" id="xn">
-  <div class="xn-in">
-    <a class="xn-brand" href="https://admin-vn.github.io/" aria-label="NQG Software Hub, trang chủ">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0b1f4d"/><path d="M12 34V14l12 20V14" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 18.2A7.4 7.4 0 1 0 36.5 25v-1h-5" fill="none" stroke="#4f7dff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span><b>NQG-PDF</b><small>NQG Software Hub</small></span>
-    </a>
-    <nav class="xn-nav" id="xnNav" aria-label="Điều hướng NQG-PDF">
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="https://admin-vn.github.io/" aria-label="NQG Software Hub, trang chủ"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>NQG-PDF</b><small>NQG Software Hub</small></span></a>
+    <nav class="nav" id="nav" aria-label="Điều hướng NQG-PDF">
       <a href="https://admin-vn.github.io/">Trang chủ</a>
       <a href="#gioi-thieu">Giới thiệu</a>
       <a href="#tinh-nang">Tính năng</a>
-      <a href="#nqg-pdf">Bên trong NQG-PDF</a>
-      <a href="#cai-dat">Hướng dẫn</a>
+      <a href="#ben-trong">Bên trong NQG-PDF</a>
+      <a href="#huong-dan">Hướng dẫn</a>
       <a href="#tai-ve">Tải về</a>
-      <a class="xb xb-p xn-mcta" href="#tai-ve">TẢI NQG-PDF</a>
+      <a class="btn btn-p" href="#tai-ve"><svg aria-hidden="true"><use href="#i-dl"/></svg>TẢI NQG-PDF</a>
     </nav>
-    <a class="xb xb-p xn-cta" href="#tai-ve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>TẢI NQG-PDF</a>
-    <button class="xn-burger" id="xnBurger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="xnNav"><span></span></button>
+    <a class="btn btn-p cta" href="#tai-ve"><svg aria-hidden="true"><use href="#i-dl"/></svg>TẢI NQG-PDF</a>
+    <button class="burger" id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav"><span></span></button>
   </div>
 </header>
-<div class="wrap">
 
-  <main id="top">
-    <section class="xh" id="dau-trang" aria-labelledby="xh-title">
-      <div class="xh-txt">
-        <p class="xh-eye">NQG-PDF · Số hóa tài liệu - Chuẩn hóa văn bản - Tối ưu công việc</p>
-        <h1 id="xh-title">Biến tài liệu scan thành <span>văn bản Word chuyên nghiệp.</span></h1>
-        <p class="xh-lead">Giải pháp số hóa tài liệu tiếng Việt, chuyển PDF và ảnh scan sang Word, Excel có thể chỉnh sửa, hỗ trợ chuẩn hóa văn bản hành chính theo Nghị định 30/2020/NĐ-CP. Xử lý trực tiếp trên máy tính, ưu tiên bảo mật dữ liệu nội bộ.</p>
-        <ul class="xh-ben">
-          <li><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></span><b>OCR tiếng Việt</b><small>Đọc chữ có dấu trên bản scan</small></li>
-          <li><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg></span><b>Chuẩn văn bản hành chính</b><small>Trình bày theo Nghị định 30</small></li>
-          <li><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m9.5 10 1.8 1.8L15 8"/></svg></span><b>Xử lý ngoại tuyến</b><small>Chạy ngay trên máy tính</small></li>
+<main id="main">
+  <!-- 2. HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div>
+        <p class="eye">NQG-PDF · Số hóa tài liệu - Chuẩn hóa văn bản - Tối ưu công việc</p>
+        <h1 id="h1">Biến tài liệu scan thành <span>văn bản Word chuyên nghiệp.</span></h1>
+        <p class="lead">Giải pháp số hóa tài liệu tiếng Việt, chuyển PDF và ảnh scan sang Word, Excel có thể chỉnh sửa, hỗ trợ chuẩn hóa văn bản hành chính theo Nghị định 30/2020/NĐ-CP. Xử lý trực tiếp trên máy tính, ưu tiên bảo mật dữ liệu nội bộ.</p>
+        <ul class="ben">
+          <li><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 9h8M8 12h8M8 15h5"/></svg></span><b>OCR tiếng Việt</b><small>Đọc chữ có dấu trên bản scan</small></li>
+          <li><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M9 14l2 2 4-4"/></svg></span><b>Chuẩn văn bản hành chính</b><small>Trình bày theo Nghị định 30</small></li>
+          <li><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4m-2.5-10 1.8 1.8L15 8"/></svg></span><b>Xử lý ngoại tuyến</b><small>Nhận dạng ngay trên máy tính</small></li>
         </ul>
-        <div class="xh-btns">
-          <a class="xb xb-p" href="#tai-ve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải NQG-PDF</a>
-          <a class="xb xb-o" href="#nqg-pdf">Xem bên trong NQG-PDF</a>
+        <div class="btns">
+          <a class="btn btn-p" href="#tai-ve"><svg aria-hidden="true"><use href="#i-dl"/></svg>Tải NQG-PDF</a>
+          <a class="btn btn-o" href="#tinh-nang">Xem tính năng OCR</a>
         </div>
-        <p class="xh-meta">Phiên bản 1.1.0 Pro · Windows 10/11 x64 · Miễn phí</p>
+        <p class="meta">Phiên bản <span data-ver>1.1.0</span> Pro · Windows 10/11 64-bit · Miễn phí</p>
       </div>
-      <div class="xh-pic">
-        <div class="xh-win"><div class="xh-bar"><i></i><i></i><i></i><span>NQG-PDF 1.1.0 Pro</span></div>
-        <picture><source type="image/webp" srcset="nqgpdf-ui-700.webp 700w, nqgpdf-ui.webp 1400w" sizes="(max-width:980px) 100vw, 55vw"><img src="nqgpdf-ui.webp" width="1400" height="603" alt="Giao diện phần mềm NQG-PDF" fetchpriority="high" decoding="async"></picture></div>
-      </div>
-    </section>
-
-    <section id="gioi-thieu">
-      <div class="story glass">
-        <div class="st-side"><div class="st-ava" role="button" tabindex="0" aria-label="Xem ảnh tác giả"></div><b>Nguyễn Quang Giàu</b><small>Trường Đại học Sư phạm, Đại học Huế</small><div class="st-more"><blockquote>“Mỗi phần mềm ở đây đều xuất phát từ những công việc xử lý hằng ngày, được phát triển để giảm bớt thao tác thủ công, tiết kiệm thời gian và nâng cao hiệu quả công việc.”</blockquote>
-        <div class="mini">
-          <div><span>Lĩnh vực</span><b>Văn bản, số hóa tài liệu</b></div>
-          <div><span>Nền tảng</span><b>Windows 10/11</b></div>
-          <div><span>Cộng đồng</span><b>Nhóm Zalo người dùng</b></div>
-        </div></div></div>
-        <div class="gt">
-          <div class="head" style="margin:0 0 10px">
-            <p class="eyebrow">Giới thiệu</p>
-            <h2 class="t">Số hóa tài liệu · Chuẩn hóa văn bản · Tối ưu công việc văn phòng</h2>
-          </div>
-          <div class="body">
-            <p>Công việc hành chính tại các cơ quan, trường đại học thường xuyên phải xử lý khối lượng lớn tài liệu: nhập lại văn bản từ bản scan, chuyển đổi PDF sang Word và Excel, chỉnh sửa thể thức, kiểm tra số liệu, phục hồi bảng biểu và hoàn thiện hồ sơ. Những công việc tưởng chừng đơn giản nhưng tiêu tốn nhiều thời gian, dễ phát sinh sai sót và ảnh hưởng đến hiệu quả công việc.</p>
-            <p><b>NQG-PDF 1.1.0 Pro</b> được phát triển từ chính những nhu cầu thực tế đó, hướng đến một giải pháp số hóa và xử lý tài liệu chuyên nghiệp, phù hợp với môi trường hành chính, văn phòng, đặc biệt là các cơ sở giáo dục đại học.</p>
-            <p>Phần mềm hoạt động hoàn toàn trên máy tính, hỗ trợ ngoại tuyến, không yêu cầu tải tài liệu nội bộ lên máy chủ bên ngoài. Các chức năng được thiết kế theo nhu cầu sử dụng thực tế, chú trọng tính chính xác, bảo mật, khả năng chỉnh sửa và sự thuận tiện trong quá trình làm việc.</p>
-            <p class="gt-quote"><b>NQG-PDF 1.1.0 Pro</b>: Không chỉ chuyển đổi tài liệu, mà còn giúp hoàn thiện tài liệu sau chuyển đổi.</p>
-            <div class="dlbox" id="tai-ve">
-              <div class="dl-top">
-                <img class="dl-ico" src="nqgpdf.webp" alt="Logo NQG-PDF">
-                <div class="dl-info">
-                  <h3>NQG-PDF 1.1.0 Pro</h3>
-                  <p>Chuyển PDF, ảnh scan sang Word, Excel tiếng Việt, chuẩn Nghị định 30, ngoại tuyến</p>
-                  <div class="dl-tags"><span class="t1">v1.1.0</span><span>Windows 10/11 x64</span><span class="t2">Chuẩn NĐ 30</span><span class="t3">Miễn phí</span><span class="t4">11/2026</span></div>
-                </div>
-              </div>
-              <a class="dl-main" href="https://github.com/admin-vn/nqg-pdf/releases/latest/download/NQG-PDF-1.1.0-Pro-Setup.exe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải NQG-PDF-1.1.0-Pro-Setup.exe</a>
-              <a class="dl-alt" href="https://github.com/admin-vn/nqg-pdf/releases/latest/download/NQG-PDF-1.1.0-Pro.zip" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải bản Portable ZIP</a>
-              <p class="dl-note">Dung lượng bộ cài: 168 MB · Bản Portable: 209 MB · Đã kiểm định an toàn 100% (Microsoft Defender, 30/11/2026) · Không yêu cầu quyền Administrator</p>
-            </div>
-          </div>
-          <h3 class="gt-h">Những giá trị cốt lõi</h3>
-          <div class="gt-vals">
-            <div style="--c:#6443ff"><span class="gv-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><b>Xuất phát từ nhu cầu thực tế</b><p>Giải quyết trực tiếp các công việc thường ngày trong lĩnh vực hành chính, tổ chức cán bộ và quản lý văn phòng.</p></div>
-            <div style="--c:#0f9fb3"><span class="gv-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg></span><b>Hoạt động ngoại tuyến</b><p>Xử lý tài liệu ngay trên máy tính, hỗ trợ bảo vệ dữ liệu nội bộ.</p></div>
-            <div style="--c:#e8590c"><span class="gv-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13l2 2 4-4"/></svg></span><b>Chuẩn hóa văn bản</b><p>Hỗ trợ trình bày và kiểm tra thể thức theo Nghị định 30/2020/NĐ-CP.</p></div>
-            <div style="--c:#d14fb6"><span class="gv-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6M12 16v4"/></svg></span><b>Đơn giản, dễ sử dụng</b><p>Giao diện trực quan, thao tác thuận tiện, phù hợp với nhiều đối tượng sử dụng.</p></div>
-            <div style="--c:#0e8a5f"><span class="gv-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg></span><b>Miễn phí cho cộng đồng</b><p>Chia sẻ công cụ hữu ích, cùng nâng cao hiệu quả công việc.</p></div>
-          </div>
-          <h3 class="gt-h" id="tinh-nang">NQG-PDF 1.1.0 Pro: Bộ công cụ xử lý tài liệu chuyên sâu</h3>
-          <p class="gt-lead">Phiên bản 1.1.0 Pro mang đến giải pháp xử lý tài liệu tiếng Việt với các chức năng nổi bật:</p>
-          <div class="gt-feats">
-            <div style="--c:#6443ff"><h4><span>1</span>Chuyển đổi và số hóa tài liệu</h4><ul><li>Chuyển PDF, hình ảnh scan sang Word và Excel có thể chỉnh sửa.</li><li>Sửa trực tiếp trên màn hình đối chiếu, mọi chỉnh sửa được đưa nguyên vào file Word, Excel khi tải về.</li><li>Nhận diện tiếng Việt, hỗ trợ xử lý tài liệu nhiều trang.</li><li>Tái tạo bảng biểu, cấu trúc hàng cột và ô gộp.</li></ul></div>
-            <div style="--c:#e8590c"><h4><span>2</span>Chuẩn hóa văn bản hành chính</h4><ul><li>Hỗ trợ trình bày văn bản theo Nghị định 30/2020/NĐ-CP.</li><li>Nhận diện Quốc hiệu, Tiêu ngữ, tên cơ quan, số ký hiệu, trích yếu, nội dung và nơi nhận.</li><li>Hỗ trợ giữ nguyên con dấu, chữ ký dạng hình ảnh theo vị trí bản gốc.</li><li>Tạo văn bản Word có thể tiếp tục chỉnh sửa.</li></ul></div>
-            <div style="--c:#d14fb6"><h4><span>3</span>Trợ lý AI hỗ trợ công việc</h4><ul><li>Mở nhanh các công cụ AI như Gemini, ChatGPT và Claude.</li><li>Hỗ trợ tóm tắt, phân tích, soạn thảo và rà soát tài liệu.</li><li>Kết hợp xử lý tài liệu trên máy tính với khả năng hỗ trợ chuyên môn của AI.</li></ul></div>
-            <div style="--c:#0e8a5f"><h4><span>4</span>Tối ưu hiệu suất</h4><ul><li>Tối ưu xử lý tài liệu trên máy tính cấu hình phổ thông.</li><li>Quản lý bộ nhớ trong quá trình chuyển đổi.</li><li>Hỗ trợ xử lý hàng loạt, giảm thao tác thủ công.</li></ul></div>
-            <div style="--c:#0f9fb3"><h4><span>5</span>Bộ công cụ PDF tích hợp</h4><ul><li>Tích hợp 29 công cụ, chạy ngay trên máy:</li><li><b>Sắp xếp, tổ chức:</b> Ghép PDF, Tách PDF, Xóa trang, Trích xuất trang, Sắp xếp trang, Xoay PDF, Cắt lề PDF.</li><li><b>Tối ưu:</b> Nén PDF (Giảm dung lượng PDF), Sửa chữa PDF, OCR PDF.</li><li><b>Chuyển đổi:</b> Ảnh sang PDF, PDF sang ảnh, PDF sang Word, PDF sang Excel, Word sang PDF, Excel sang PDF, PDF sang PowerPoint, Trích văn bản, Trích ảnh.</li><li><b>Chỉnh sửa, ký:</b> Đánh số trang, Chèn chữ mờ, Chỉnh sửa PDF, Chèn chữ ký, con dấu, Điền biểu mẫu, Thông tin tệp.</li><li><b>Bảo mật, AI:</b> Mở khóa PDF, Bảo vệ PDF, So sánh PDF, Tóm tắt, dịch bằng AI.</li></ul></div>
-          </div>
-          <div class="gt-mission">
-            <h3>Sứ mệnh phát triển</h3>
-            <p>NQG-PDF được xây dựng với mong muốn đưa công nghệ đến gần hơn với công việc hành chính hằng ngày, giảm thời gian xử lý thủ công, hạn chế sai sót và nâng cao chất lượng tài liệu.</p>
-            <p><b>Công cụ được tạo ra từ công việc thực tế, cải tiến từ nhu cầu thực tế và chia sẻ để phục vụ cộng đồng.</b></p>
-          </div>
+      <div class="pic">
+        <div class="win"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span>NQG-PDF 1.1.0 Pro</span></div>
+          <picture><source type="image/webp" srcset="nqgpdf-ui-700.webp 700w, nqgpdf-ui.webp 1400w" sizes="(max-width:1040px) 100vw, 55vw"><img src="nqgpdf-ui.webp" width="1400" height="603" alt="Giao diện phần mềm NQG-PDF: khu vực thả tệp, trợ lý AI và công cụ PDF" fetchpriority="high" decoding="async"></picture>
         </div>
       </div>
-    </section>
-
-    <section id="nqg-pdf">
-      <div class="detail glass">
-        <div class="detail-head">
-          <div class="head" style="margin:0">
-            <p class="eyebrow">NQG-PDF 1.1.0 Pro</p>
-            <h2 class="t">Bản scan thành file Word như bản giấy</h2>
-            <p class="sub">Đọc chữ tiếng Việt, sửa lỗi theo ngữ cảnh, giữ con dấu và chữ ký dạng ảnh, bố cục theo sát bản gốc.</p>
-          </div>
-        </div>
-
-        <div class="topics" id="chuyen-de">
-          <div class="topics-head">
-            <h3><span class="grid-ico" aria-hidden="true"></span>Bên trong NQG-PDF</h3>
-            <span class="pill">Ngoại tuyến · 100% trên máy</span>
-          </div>
-          <div class="tabs" role="tablist" aria-label="Chủ đề NQG-PDF">
-            <button type="button" role="tab" id="tab-1" aria-controls="cd-1" aria-selected="true">1. Lõi xử lý trên máy</button>
-            <button type="button" role="tab" id="tab-2" aria-controls="cd-2" aria-selected="false">2. Quy trình 4 bước</button>
-            <button type="button" role="tab" id="tab-3" aria-controls="cd-3" aria-selected="false">3. Bảng biểu chuẩn</button>
-            <button type="button" role="tab" id="tab-4" aria-controls="cd-4" aria-selected="false">4. An toàn và sự cố</button>
-          </div>
-
-          <div class="panel" role="tabpanel" id="cd-1" aria-labelledby="tab-1">
-            <p class="intro">NQG-PDF chạy toàn bộ trên CPU của máy văn phòng. Tài liệu đi qua một chuỗi 4 giai đoạn nối tiếp nhau, xử lý xong trang nào giải phóng bộ nhớ trang đó, nên máy cấu hình vừa phải vẫn chạy được tập tài liệu dài.</p>
-            <div class="kpis">
-              <div class="k-acc"><b>&gt; 98,5%</b><strong>Độ chính xác tiếng Việt</strong><span>Vượt trội với dấu thanh và chữ scan nghiêng, mờ</span></div>
-              <div><b>100%</b><strong>Ngoại tuyến</strong><span>Không cần Internet, không tải mô hình từ mạng</span></div>
-              <div><b>0</b><strong>Card đồ họa</strong><span>Chạy trên CPU thông thường, không cần GPU</span></div>
-              <div><b>300</b><strong>Trang mỗi lượt</strong><span>Tổng dung lượng tối đa 80 MB</span></div>
-              <div><b>Bố cục</b><strong>Theo bản gốc</strong><span>Giữ thứ tự, bố cục từng trang như bản PDF</span></div>
-            </div>
-            <div class="cards4">
-              <div><div class="ct"><span class="no">1</span><code>xoay tự động</code></div><h4>Tiền xử lý, xoay trang</h4><p>Nhận biết hướng dòng chữ và xoay <code>90° / 180° / 270°</code>, giữ nguyên trang ngang đã đúng chiều.</p></div>
-              <div><div class="ct"><span class="no">2</span><code>OCR tiếng Việt</code></div><h4>Nhận dạng chữ</h4><p>Đọc chữ tiếng Việt có dấu trên bản scan, ghi lại vị trí từng dòng để dựng bố cục như bản gốc.</p></div>
-              <div><div class="ct"><span class="no">3</span><code>con dấu → ảnh</code></div><h4>Hiệu chỉnh, tách con dấu</h4><p>Sửa lỗi dấu, chữ dính, chữ rời theo ngữ cảnh. Vùng mực đỏ, mực xanh được cắt thành ảnh, không đọc thành chữ.</p></div>
-              <div><div class="ct"><span class="no">4</span><code>.docx &amp; .xlsx</code></div><h4>Kết xuất theo ND30</h4><p>Áp thể thức Nghị định 30, đặt nơi nhận cạnh khối chữ ký, chèn ảnh dấu đúng chỗ, xuất Word và Excel.</p></div>
-            </div>
-            <figure class="fig">
-              <figcaption><span>Hình 1 · Kiến trúc lõi xử lý 4 giai đoạn trên CPU</span><span class="pill">Ngoại tuyến</span></figcaption>
-              <div class="fig-body">
-<svg viewBox="0 0 1000 520" role="img" aria-label="Kiến trúc lõi xử lý ngoại tuyến: tiền xử lý, nhận dạng, hiệu chỉnh và tách con dấu, kết xuất Word Excel">
-  <defs>
-    <linearGradient id="f1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9ff"/><stop offset="1" stop-color="#e9eef9"/></linearGradient>
-    <filter id="glowT" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <marker id="f1ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker>
-    <marker id="f1ao" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fb923c"/></marker>
-  </defs>
-  <rect width="1000" height="520" rx="18" fill="url(#f1bg)"/>
-  <g stroke="#cfd8ea" stroke-width="1" opacity=".7"><path d="M0 420 L180 330 L330 470 L520 360 L700 450 L860 340 L1000 410" fill="none"/><path d="M0 120 L140 60 L300 150 L480 70 L640 140 L820 60 L1000 130" fill="none"/></g>
-  <text x="500" y="70" text-anchor="middle" font-size="34" font-weight="900" fill="#0f1733" letter-spacing="-.5">LÕI XỬ LÝ NGOẠI TUYẾN · 100% CPU</text>
-
-  <!-- the 1 -->
-  <g transform="translate(40,110)">
-    <rect width="200" height="250" rx="22" fill="#ffffff" stroke="#22d3ee" stroke-width="3" filter="url(#glowT)"/>
-    <text x="100" y="44" text-anchor="middle" font-size="21" font-weight="800" fill="#0f1733">1. TIỀN XỬ LÝ</text>
-    <g transform="translate(100,135)" fill="none" stroke="#0f1733" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-22,-34 h30 l14,14 v54 h-44 z"/><path d="M8,-34 v14 h14"/><path d="M-12,-8 h22 M-12,4 h22 M-12,16 h14"/>
-      <path d="M-52,-6 a52,52 0 0 1 82,-38"/><path d="M28,-56 l4,13 -13,3"/><path d="M52,6 a52,52 0 0 1 -82,38"/><path d="M-28,56 l-4,-13 13,-3"/>
-    </g>
-    <text x="100" y="230" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">Xoay trang tự động</text>
-  </g>
-  <!-- the 2 -->
-  <g transform="translate(280,110)">
-    <rect width="200" height="250" rx="22" fill="#ffffff" stroke="#22d3ee" stroke-width="3" filter="url(#glowT)"/>
-    <text x="100" y="44" text-anchor="middle" font-size="21" font-weight="800" fill="#0f1733">2. NHẬN DẠNG</text>
-    <g transform="translate(100,135)">
-      <g fill="none" stroke="#0f1733" stroke-width="4" stroke-linecap="round"><path d="M-50,-30 v-20 h20 M30,-50 h20 v20 M50,30 v20 h-20 M-30,50 h-20 v-20"/></g>
-      <text x="0" y="-2" text-anchor="middle" font-size="34" font-weight="900" fill="#0f1733">Aa</text>
-      <rect x="-56" y="8" width="112" height="4" rx="2" fill="#22d3ee"/>
-      <text x="0" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#0f1733" letter-spacing="2">OCR</text>
-    </g>
-    <text x="100" y="230" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">Chữ Việt và vị trí dòng</text>
-  </g>
-  <!-- the 3 -->
-  <g transform="translate(520,110)">
-    <rect width="200" height="250" rx="22" fill="#ffffff" stroke="#22d3ee" stroke-width="3" filter="url(#glowT)"/>
-    <text x="100" y="40" text-anchor="middle" font-size="19" font-weight="800" fill="#0f1733">3. HIỆU CHỈNH</text>
-    <text x="100" y="64" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1733">&amp; TÁCH CON DẤU</text>
-    <g transform="translate(100,140)">
-      <g fill="none" stroke="#0f1733" stroke-width="4" stroke-linejoin="round"><path d="M-48,-40 h56 v80 h-56 z"/></g>
-      <g stroke="#0f1733" stroke-width="3" stroke-linecap="round"><path d="M-38,-24 h36 M-38,-10 h36 M-38,4 h24"/></g>
-      <path d="M-36,22 l8,8 16,-16" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="30" cy="8" r="26" fill="none" stroke="#dc2626" stroke-width="4"/><circle cx="30" cy="8" r="17" fill="none" stroke="#dc2626" stroke-width="2"/><path d="M30,-1 l3,6 6,1 -5,4 1,6 -5,-3 -5,3 1,-6 -5,-4 6,-1z" fill="#dc2626"/>
-    </g>
-    <text x="100" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Sửa dấu theo ngữ cảnh</text>
-    <text x="100" y="241" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b">Con dấu giữ dạng ảnh</text>
-  </g>
-  <!-- the 4 -->
-  <g transform="translate(760,110)">
-    <rect width="200" height="250" rx="22" fill="#ffffff" stroke="#fb923c" stroke-width="3" filter="url(#glowT)"/>
-    <text x="100" y="44" text-anchor="middle" font-size="21" font-weight="800" fill="#0f1733">4. KẾT XUẤT</text>
-    <g transform="translate(100,135)">
-      <g transform="translate(-58,-48)"><path d="M0,0 h40 l14,14 v56 h-54 z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round"/><rect x="-6" y="30" width="58" height="22" rx="6" fill="#1d4ed8"/><text x="23" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">.docx</text></g>
-      <g transform="translate(4,-6)"><path d="M0,0 h40 l14,14 v56 h-54 z" fill="#ecfdf5" stroke="#15803d" stroke-width="3.5" stroke-linejoin="round"/><rect x="-6" y="30" width="58" height="22" rx="6" fill="#15803d"/><text x="23" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">.xlsx</text></g>
-      <path d="M14,-44 q26,-8 34,16" fill="none" stroke="#0f1733" stroke-width="4" stroke-linecap="round"/><path d="M40,-34 l9,8 4,-12" fill="none" stroke="#0f1733" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <text x="100" y="230" text-anchor="middle" font-size="16" font-weight="600" fill="#1e293b">Word theo ND30, Excel</text>
-  </g>
-
-  <g fill="none" stroke-width="4" stroke-linecap="round">
-    <path d="M242,235 h32" stroke="#38bdf8" marker-end="url(#f1ar)"/><path d="M482,235 h32" stroke="#38bdf8" marker-end="url(#f1ar)"/><path d="M722,235 h32" stroke="#fb923c" marker-end="url(#f1ao)"/>
-  </g>
-  <g font-size="13" fill="#334155" text-anchor="middle">
-    <g transform="translate(140,392)"><rect x="-46" y="-16" width="92" height="26" rx="13" fill="#ffffff" stroke="#d6dcea"/><text y="2">ngoại tuyến</text></g>
-    <g transform="translate(380,392)"><rect x="-46" y="-16" width="92" height="26" rx="13" fill="#ffffff" stroke="#d6dcea"/><text y="2">ngoại tuyến</text></g>
-    <g transform="translate(620,392)"><rect x="-46" y="-16" width="92" height="26" rx="13" fill="#ffffff" stroke="#d6dcea"/><text y="2">ngoại tuyến</text></g>
-    <g transform="translate(860,392)"><rect x="-46" y="-16" width="92" height="26" rx="13" fill="#ffffff" stroke="#d6dcea"/><text y="2">ngoại tuyến</text></g>
-  </g>
-  <rect x="200" y="440" width="600" height="48" rx="24" fill="#0f1733"/>
-  <text x="500" y="470" text-anchor="middle" font-size="16" fill="#e2e8f0">Xử lý từng trang, xong trang nào giải phóng bộ nhớ trang đó</text>
-</svg>
-
-              </div>
-            </figure>
-          </div>
-
-          <div class="panel" role="tabpanel" id="cd-2" aria-labelledby="tab-2" hidden>
-            <p class="intro">Giao diện mở ngay trên trình duyệt có sẵn của máy, tại địa chỉ nội bộ <code>127.0.0.1:18765</code>. Người dùng nạp tài liệu, chờ nhận dạng, đối chiếu từng trang rồi tải kết quả.</p>
-            <figure class="fig">
-              <figcaption><span>Hình 2 · Màn hình đối chiếu hai cột và tải kết quả</span><span class="pill">Trình duyệt nội bộ</span></figcaption>
-              <div class="fig-body">
-<svg viewBox="0 0 1000 470" role="img" aria-label="Giao diện đối chiếu hai cột: trang gốc bên trái, văn bản đã nhận dạng bên phải, nút tải Word và Excel">
-  <defs><linearGradient id="f2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9ff"/><stop offset="1" stop-color="#e9eef9"/></linearGradient></defs>
-  <rect width="1000" height="470" rx="18" fill="url(#f2bg)"/>
-  <rect x="40" y="30" width="920" height="410" rx="16" fill="#ffffff" stroke="#d6dcea"/>
-  <path d="M40,46 a16,16 0 0 1 16,-16 h888 a16,16 0 0 1 16,16 v28 h-920z" fill="#eef1f8"/>
-  <circle cx="64" cy="52" r="6" fill="#f87171"/><circle cx="84" cy="52" r="6" fill="#fbbf24"/><circle cx="104" cy="52" r="6" fill="#34d399"/>
-  <rect x="300" y="40" width="400" height="24" rx="12" fill="#ffffff" stroke="#d6dcea"/><text x="500" y="57" text-anchor="middle" font-size="13" fill="#475569">127.0.0.1:18765 · NQG-PDF 1.1.0 Pro</text>
-  <!-- cot trai: trang goc -->
-  <text x="70" y="104" font-size="14" font-weight="700" fill="#64748b">TRANG GỐC (BẢN SCAN)</text>
-  <clipPath id="f2clip"><rect x="70" y="116" width="400" height="290" rx="10"/></clipPath>
-  <image href="nd30.jpg" x="70" y="116" width="400" height="290" preserveAspectRatio="xMidYMin slice" clip-path="url(#f2clip)"/>
-  <rect x="70" y="116" width="400" height="290" rx="10" fill="none" stroke="#e2e8f0"/>
-  <!-- cot phai: van ban -->
-  <text x="530" y="104" font-size="14" font-weight="700" fill="#64748b">VĂN BẢN ĐÃ NHẬN DẠNG</text>
-  <rect x="530" y="116" width="400" height="290" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
-  <rect x="809" y="244" width="58" height="20" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
-  <g font-size="13.5" fill="#1e293b">
-    <text x="600" y="140" text-anchor="middle" font-weight="700" font-size="12.5">CHÍNH PHỦ</text>
-    <text x="812" y="140" text-anchor="middle" font-weight="700" font-size="11">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</text>
-    <text x="812" y="156" text-anchor="middle" font-weight="700" font-size="11.5">Độc lập - Tự do - Hạnh phúc</text>
-    <text x="600" y="178" text-anchor="middle">Số: 30/2020/NĐ-CP</text>
-    <text x="812" y="178" text-anchor="middle" font-style="italic" font-size="12.5">Hà Nội, ngày 05 tháng 3 năm 2020</text>
-    <text x="730" y="210" font-weight="800" text-anchor="middle" font-size="14">NGHỊ ĐỊNH</text>
-    <text x="730" y="228" font-weight="700" text-anchor="middle">Về công tác văn thư</text>
-    <text x="552" y="258" font-style="italic">Căn cứ Luật Tổ chức Chính phủ ngày 19 tháng 6</text>
-    <text x="552" y="278" font-style="italic">năm 2015;</text>
-  </g>
-  <g transform="translate(700,284)"><rect width="200" height="50" rx="10" fill="#0f1733"/><text x="12" y="21" font-size="12.5" fill="#e2e8f0">Đã sửa từ "tháng6"</text><text x="12" y="39" font-size="12.5" fill="#7fdbe8">Bấm để khôi phục chữ gốc</text></g>
-  <g transform="translate(552,350)"><rect width="150" height="38" rx="10" fill="#4a29db"/><text x="75" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Tải Word (.docx)</text></g>
-  <g transform="translate(716,350)"><rect width="150" height="38" rx="10" fill="#15803d"/><text x="75" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Tải Excel (.xlsx)</text></g>
-  <path d="M480,260 h40" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><path d="M512,252 l10,8 -10,8" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-
-              </div>
-            </figure>
-            <div class="kpis">
-              <div><b>2 cột</b><strong>Đối chiếu song song</strong><span>Ảnh trang gốc bên trái, văn bản bên phải</span></div>
-              <div><b>1 chạm</b><strong>Khôi phục chữ gốc</strong><span>Bấm chữ đã sửa để xem và trả lại chữ OCR</span></div>
-              <div><b>↑ ↓</b><strong>Sắp xếp tệp</strong><span>Đổi thứ tự trang trước khi chuyển đổi</span></div>
-              <div><b>.docx</b><strong>Kèm .xlsx</strong><span>Tải Word, tải riêng bảng ra Excel</span></div>
-            </div>
-            <div class="cards4">
-              <div><div class="ct"><span class="no">B1</span><code>kéo thả</code></div><h4>Nạp tài liệu</h4><p>Chọn hoặc kéo thả nhiều PDF, JPG, PNG cùng lúc; sắp xếp thứ tự bằng nút lên, xuống.</p></div>
-              <div><div class="ct"><span class="no">B2</span><code>từng trang</code></div><h4>Nhận dạng, hiệu chỉnh</h4><p>Bật hiệu chỉnh nếu cần. Thanh tiến độ cho biết trang đang xử lý.</p></div>
-              <div><div class="ct"><span class="no">B3</span><code>đối chiếu</code></div><h4>Xem và sửa</h4><p>Phóng to trang gốc, sửa trực tiếp nội dung; chữ đã hiệu chỉnh được đánh dấu để kiểm tra lại.</p></div>
-              <div><div class="ct"><span class="no">B4</span><code>tải xuống</code></div><h4>Tải Word, Excel</h4><p>File Word đã trình bày theo ND30, có ảnh con dấu; nên tải về trước khi đóng chương trình.</p></div>
-            </div>
-          </div>
-
-          <div class="panel" role="tabpanel" id="cd-3" aria-labelledby="tab-3" hidden>
-            <p class="intro">Danh sách kèm theo quyết định, bảng xếp loại, bảng tổng hợp thường có đường kẻ, ô gộp và kéo dài nhiều trang. NQG-PDF dò chính đường kẻ trên ảnh trang để dựng lại bảng thật trong Word, thay vì để chữ trôi thành đoạn văn.</p>
-            <figure class="fig">
-              <figcaption><span>Hình 3 · Bảng biểu trước và sau khi dựng lại</span><span class="pill">Bảng thật</span></figcaption>
-              <div class="fig-body">
-<svg viewBox="0 0 1000 440" role="img" aria-label="So sánh: bảng bị vỡ thành chữ rời ở công cụ thông thường, bảng dựng lại có ô gộp ở NQG-PDF">
-  <defs><linearGradient id="f3bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9ff"/><stop offset="1" stop-color="#e9eef9"/></linearGradient></defs>
-  <rect width="1000" height="440" rx="18" fill="url(#f3bg)"/>
-  <g transform="translate(40,40)">
-    <rect width="400" height="360" rx="18" fill="#ffffff" stroke="#fca5a5" stroke-width="3"/>
-    <rect x="20" y="18" width="200" height="30" rx="15" fill="#fee2e2"/><text x="120" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">Công cụ thông thường</text>
-    <g font-size="14" fill="#475569">
-      <text x="30" y="88">TT Tên sáng kiến Tên tác giả</text>
-      <text x="30" y="116">1. Ứng dụng AI hỗ trợ soạn</text>
-      <text x="60" y="140">Nguyễn Văn A, giảng</text>
-      <text x="30" y="164">bài giảng trực tuyến viên Khoa</text>
-      <text x="30" y="188">Tin học 2.</text>
-      <text x="90" y="212">Số hóa hồ sơ lưu trữ</text>
-      <text x="30" y="236">Trần Thị B, chuyên</text>
-      <text x="40" y="276" fill="#94a3b8">— sang trang —</text>
-      <text x="30" y="306">viên Phòng Hành chính</text>
-    </g>
-    <path d="M24,290 h360" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 5"/>
-  </g>
-  <g fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M460,220 h70"/><path d="M516,206 l16,14 -16,14"/></g>
-  <g transform="translate(560,40)">
-    <rect width="400" height="360" rx="18" fill="#ffffff" stroke="#34d399" stroke-width="3"/>
-    <rect x="20" y="18" width="130" height="30" rx="15" fill="#d1fae5"/><rect x="236" y="22" width="144" height="22" rx="11" fill="#ecfdf5" stroke="#34d399"/><text x="308" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Ô gộp giữ nguyên</text><text x="85" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">NQG-PDF</text>
-    <g transform="translate(20,66)">
-      <rect width="360" height="36" fill="#eef2ff"/>
-      <g stroke="#1e293b" stroke-width="1.6" fill="none"><rect width="360" height="270"/><path d="M44,0 v270 M210,0 v270 M0,36 h360 M0,118 h360 M210,77 h150 M0,200 h360"/></g>
-      <g font-size="13" font-weight="800" fill="#0f1733" text-anchor="middle"><text x="22" y="23">TT</text><text x="127" y="23">Tên sáng kiến</text><text x="285" y="23">Tác giả</text></g>
-      <g font-size="13" fill="#1e293b">
-        <text x="22" y="82" text-anchor="middle">1.</text><text x="52" y="66">Ứng dụng AI hỗ trợ soạn</text><text x="52" y="84">bài giảng trực tuyến</text>
-        <text x="218" y="62">Nguyễn Văn A</text><text x="218" y="102">Lê Văn C</text>
-        <text x="22" y="164" text-anchor="middle">2.</text><text x="52" y="156">Số hóa hồ sơ lưu trữ</text><text x="52" y="174">tại đơn vị</text>
-        <text x="218" y="164">Trần Thị B</text>
-        <text x="22" y="240" text-anchor="middle">3.</text><text x="52" y="240">Phần mềm quản lý lịch…</text><text x="218" y="240">Phạm Văn D</text>
-      </g>
-    </g>
-  </g>
-</svg>
-
-              </div>
-            </figure>
-            <div class="kpis">
-              <div><b>Kẻ ô</b><strong>Dò đường kẻ</strong><span>Tìm đường ngang, dọc trên ảnh, bỏ qua vết mực đỏ</span></div>
-              <div><b>Ô gộp</b><strong>Giữ nguyên</strong><span>Ô gộp hàng, gộp cột như bản gốc</span></div>
-              <div><b>Qua trang</b><strong>Nối ô bị tách</strong><span>Phần chữ rơi sang trang sau được nối về đúng ô</span></div>
-              <div><b>13 pt</b><strong>Chữ trong bảng</strong><span>Đồng đều cỡ chữ, dòng đơn, canh giữa theo chiều dọc</span></div>
-            </div>
-            <div class="cards4">
-              <div><div class="ct"><span class="no">1</span><code>hàng × cột</code></div><h4>Lưới bảng</h4><p>Xác định số hàng, số cột và độ rộng từng cột theo tỉ lệ trên bản scan.</p></div>
-              <div><div class="ct"><span class="no">2</span><code>rowspan</code></div><h4>Ô gộp</h4><p>Kiểm tra từng đoạn kẻ để biết ô nào gộp, ghép chữ vào đúng ô.</p></div>
-              <div><div class="ct"><span class="no">3</span><code>TT · tiêu đề</code></div><h4>Định dạng</h4><p>Hàng tiêu đề in đậm, cột số thứ tự canh giữa, có viền đầy đủ.</p></div>
-              <div><div class="ct"><span class="no">4</span><code>.xlsx</code></div><h4>Xuất Excel</h4><p>Bảng có thể tải riêng ra Excel để tính toán, lọc, sắp xếp tiếp.</p></div>
-            </div>
-            <div class="vs">
-              <div class="bad"><strong>Công cụ chuyển đổi thông thường</strong><ul><li>Bảng vỡ thành đoạn văn rời</li><li>Mất ô gộp, cột lệch nhau</li><li>Hàng lẻ khi bảng sang trang mới</li></ul></div>
-              <div class="good"><strong>NQG-PDF</strong><ul><li>Bảng thật, có viền, đúng số cột</li><li>Giữ ô gộp, tiêu đề in đậm</li><li>Nối ô qua trang, cột hai trang bằng nhau</li></ul></div>
-            </div>
-          </div>
-
-          <div class="panel" role="tabpanel" id="cd-4" aria-labelledby="tab-4" hidden>
-            <p class="intro">NQG-PDF phù hợp với máy tính xử lý tài liệu nội bộ: tài liệu không rời khỏi máy, không cần tài khoản, không gửi dữ liệu sử dụng về đâu cả. Phần dưới đây cũng gồm cách xử lý các sự cố thường gặp.</p>
-            <figure class="fig">
-              <figcaption><span>Hình 4 · Tài liệu ở lại trên máy, không đi ra mạng</span><span class="pill">An toàn</span></figcaption>
-              <div class="fig-body">
-<svg viewBox="0 0 1000 420" role="img" aria-label="Tài liệu xử lý trong máy tính, có khiên bảo vệ; đường lên mạng bị chặn; dữ liệu tạm nằm trong thư mục AppData">
-  <defs>
-    <linearGradient id="f4bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9ff"/><stop offset="1" stop-color="#e9eef9"/></linearGradient>
-    <linearGradient id="f4sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6443ff"/><stop offset="1" stop-color="#0f9fb3"/></linearGradient>
-  </defs>
-  <rect width="1000" height="420" rx="18" fill="url(#f4bg)"/>
-  <!-- may tinh -->
-  <g transform="translate(330,70)">
-    <rect width="340" height="220" rx="16" fill="#0f1733"/><rect x="14" y="14" width="312" height="180" rx="8" fill="#eef2ff"/>
-    <path d="M120,220 h100 l14,40 h-128z" fill="#cbd5e1"/><rect x="80" y="258" width="180" height="12" rx="6" fill="#94a3b8"/>
-    <g transform="translate(170,104)"><path d="M0,-62 l56,20 v34 c0,38 -26,62 -56,74 c-30,-12 -56,-36 -56,-74 v-34z" fill="url(#f4sh)"/><rect x="-18" y="-10" width="36" height="30" rx="5" fill="#fff"/><path d="M-11,-10 v-10 a11,11 0 0 1 22,0 v10" fill="none" stroke="#fff" stroke-width="5"/><circle cy="4" r="4" fill="#4a29db"/></g>
-  </g>
-  <!-- may chu / mang bi chan -->
-  <g transform="translate(110,150)">
-    <path d="M30,60 a40,40 0 0 1 10,-78 a52,52 0 0 1 98,8 a36,36 0 0 1 12,70z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
-    <text x="90" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#64748b">Internet</text>
-    <path d="M58,-10 l64,64 M122,-10 l-64,64" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
-  </g>
-  <path d="M260,190 h60" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 7"/>
-  <!-- thu muc -->
-  <g transform="translate(720,140)">
-    <path d="M0,20 a10,10 0 0 1 10,-10 h56 l14,14 h90 a10,10 0 0 1 10,10 v96 a10,10 0 0 1 -10,10 h-160 a10,10 0 0 1 -10,-10z" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
-    <text x="90" y="86" text-anchor="middle" font-size="15" font-weight="800" fill="#78350f">AppData</text>
-    <text x="90" y="108" text-anchor="middle" font-size="12.5" fill="#92400e">dữ liệu tạm cục bộ</text>
-  </g>
-  <path d="M680,190 h36" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-  <g font-size="14" fill="#1e293b" text-anchor="middle">
-    <g transform="translate(200,340)"><rect x="-110" y="-20" width="220" height="32" rx="16" fill="#fee2e2"/><text y="1" fill="#b91c1c" font-weight="700">Không gửi tài liệu ra ngoài</text></g>
-    <g transform="translate(500,340)"><rect x="-110" y="-20" width="220" height="32" rx="16" fill="#e0e7ff"/><text y="1" fill="#3730a3" font-weight="700">Không cần quyền quản trị</text></g>
-    <g transform="translate(800,340)"><rect x="-110" y="-20" width="220" height="32" rx="16" fill="#fef3c7"/><text y="1" fill="#92400e" font-weight="700">Xóa bản tạm khi không cần</text></g>
-  </g>
-</svg>
-
-              </div>
-            </figure>
-            <div class="kpis">
-              <div><b>0</b><strong>Dữ liệu gửi đi</strong><span>Không tải tài liệu lên mạng, không thu thập thông tin</span></div>
-              <div><b>Cục bộ</b><strong>Dữ liệu tạm</strong><span>Lưu trong thư mục dữ liệu của chương trình ở AppData người dùng</span></div>
-              <div><b>Không</b><strong>Quyền quản trị</strong><span>Cài theo tài khoản người dùng</span></div>
-              <div><b>Ảnh</b><strong>Con dấu, chữ ký</strong><span>Chỉ là hình ảnh, không phải chữ ký số</span></div>
-            </div>
-            <div class="cards4">
-              <div><div class="ct"><span class="no">!</span><code>không mở được</code></div><h4>Chương trình không lên</h4><p>Không bấm mở nhiều lần liên tiếp. Đóng NQG-PDF trong Task Manager rồi mở lại một lần.</p></div>
-              <div><div class="ct"><span class="no">!</span><code>cổng 18765</code></div><h4>Trình duyệt không tự mở</h4><p>Mở trình duyệt, vào <code>127.0.0.1:18765</code>. Nếu cổng bị chiếm, chương trình tự chọn cổng khác và mở đúng địa chỉ.</p></div>
-              <div><div class="ct"><span class="no">!</span><code>trang ngược</code></div><h4>Trang xoay sai</h4><p>Trang quá ít chữ có thể không nhận ra hướng; xoay thủ công trước khi tải lên.</p></div>
-              <div><div class="ct"><span class="no">!</span><code>dọn dẹp</code></div><h4>Tài liệu mật</h4><p>Tải kết quả về máy. Bản tạm nằm trong thư mục dữ liệu của chương trình ở AppData, có thể xóa khi không còn cần.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="aiwrap">
-          <div class="ai-head">
-            <h3>Mở nhanh trợ lý AI ngay trong phần mềm</h3>
-            <p>Chuyển đổi xong, bấm <b>Sao chép</b> rồi chọn một trợ lý để tóm tắt, soạn thảo hoặc rà soát văn bản.</p>
-          </div>
-          <div class="ais">
-            <a class="ai" href="https://gemini.google.com/" target="_blank" rel="noopener"><span class="ai-i gem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10z"/></svg></span><span><b>Gemini</b><small>Google AI: tóm tắt, soạn thảo văn bản</small></span><span class="go" aria-hidden="true">↗</span></a>
-            <a class="ai" href="https://chatgpt.com/" target="_blank" rel="noopener"><span class="ai-i gpt" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v15M4.5 12h15M6.7 6.7l10.6 10.6M17.3 6.7 6.7 17.3"/></svg></span><span><b>ChatGPT</b><small>OpenAI: hỏi đáp, viết lại, dịch thuật</small></span><span class="go" aria-hidden="true">↗</span></a>
-            <a class="ai" href="https://claude.ai/" target="_blank" rel="noopener"><span class="ai-i cla" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span><span><b>Claude</b><small>Anthropic: phân tích, rà soát văn bản dài</small></span><span class="go" aria-hidden="true">↗</span></a>
-          </div>
-          <p class="ai-note">Phần nhận dạng vẫn chạy hoàn toàn trên máy. Nội dung chỉ rời khỏi máy khi anh chị tự dán vào trợ lý AI, nên cân nhắc với tài liệu mật.</p>
-        </div>
-
-        <div class="guide" id="cai-dat">
-          <div class="guide-head">
-            <h3>Hướng dẫn cài đặt và kiểm tra tệp</h3>
-            <p>Chọn bản cài đặt tự động, hoặc giải nén bản ZIP để chạy ngay không cần cài.</p>
-          </div>
-          <div class="guide-grid">
-            <div class="gcard g1">
-              <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Hai cách sử dụng</h4>
-              <ol>
-                <li><b>Bản cài đặt (.exe):</b> chạy <code>NQG-PDF-1.1.0-Pro-Setup.exe</code>, làm theo hướng dẫn. Không cần quyền quản trị; biểu tượng NQG-PDF được tạo trên màn hình.</li>
-                <li><b>Bản nén (.zip):</b> giải nén <code>NQG-PDF-1.1.0-Pro.zip</code> vào một thư mục, mở <code>NQG-PDF.exe</code> bên trong để dùng ngay.</li>
-                <li><b>Lần đầu mở:</b> giao diện hiện trên trình duyệt có sẵn (Edge, Cốc Cốc, Chrome). Chỉ bấm mở một lần, chờ vài giây.</li>
-              </ol>
-            </div>
-            <div class="gcard g2">
-              <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Kiểm tra tính toàn vẹn tệp (SHA256)</h4>
-              <p>Trước khi cài, mở PowerShell tại thư mục chứa tệp vừa tải và chạy lệnh:</p>
-              <div class="cmd"><code id="cmdHash">Get-FileHash .\NQG-PDF-1.1.0-Pro-Setup.exe -Algorithm SHA256</code><button type="button" id="copyCmd">Sao chép</button></div>
-              <p class="sha"><b>Setup.exe:</b> <code>97B30FA435875D3128A63F5093FB9C89F62DD5FD0D2EE334CF95E670C4878791</code><br><b>Portable .zip:</b> <code>FAEEDC3C51A164E265B308DF3FB39154FAE30F1C67412C74C0FDA16385461FEA</code></p>
-              <p>So mã nhận được với mã SHA256 ở trên. Trùng khớp nghĩa là tệp nguyên vẹn, không bị sửa đổi trên đường tải.</p>
-            </div>
-          </div>
-          <div class="specs">
-            <div><span>Hệ điều hành</span><b>Windows 10, 11 · 64-bit</b></div>
-            <div><span>Bộ nhớ RAM</span><b>Tối thiểu 4 GB, khuyến nghị 8 GB</b></div>
-            <div><span>Ổ đĩa trống</span><b>Tối thiểu 1 GB</b></div>
-            <div><span>Không cần</span><b>Internet, Office, card đồ họa</b></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <section id="ung-ho">
-      <div class="head">
-        <p class="eyebrow">Ủng hộ và liên hệ</p>
-        <h2 class="t">Đồng hành cùng tác giả</h2>
-        <p class="sub">Sự ủng hộ của anh chị giúp duy trì và phát triển các phiên bản tiếp theo.</p>
-      </div>
-      <div class="support">
-        <div class="donate glass">
-          <img class="qr" src="qr.png" alt="Mã VietQR ủng hộ tác giả, ngân hàng MB Bank">
-          <div class="bank">
-            <div><span>Ngân hàng</span><b>MB Bank</b></div>
-            <div><span>Chủ tài khoản</span><b>NGUYỄN QUANG GIÀU</b></div>
-            <div><span>Số tài khoản</span><div class="stk"><b id="stk">6222868222</b><button type="button" class="copybtn" id="copyStk">Sao chép</button></div></div>
-            <div><span>Nội dung gợi ý</span><b>Ung ho phan mem NQG</b></div>
-          </div>
-        </div>
-        <div class="contact glass" id="lien-he">
-          <h3>Liên hệ và hỗ trợ</h3>
-          <a class="row" href="https://zalo.me/g/mzkqk31owwgvojfmddqn" target="_blank" rel="noopener"><span class="i" style="background:#0068ff">Zalo</span><span><b>Nhóm Zalo người dùng</b><small>Báo lỗi, góp ý, nhận bản mới</small></span></a>
-          <div class="row"><img class="i dhsp" src="dhsp.webp" alt="Logo Trường Đại học Sư phạm Huế"><span><b><a href="https://www.dhsphue.edu.vn/default.aspx" target="_blank" rel="noopener" style="color:inherit">Trường Đại học Sư phạm, Đại học Huế ↗</a></b><small>Đơn vị công tác</small></span></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="bar glass">
-      <div><b style="color:var(--ink)">NQG Software Hub</b> · Tác giả: Nguyễn Quang Giàu</div>
-      <nav><a href="https://admin-vn.github.io/">Trang chủ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#tai-ve">Tải về</a><a href="#nqg-pdf">Bên trong NQG-PDF</a><a href="#ung-ho">Ủng hộ, liên hệ</a></nav>
-      <div class="nq-stats" id="nqStats"></div>
     </div>
-  </footer>
-</div>
+  </section>
+
+  <!-- 3. LỢI ÍCH -->
+  <section class="sec gray" id="gioi-thieu" aria-labelledby="h-gt">
+    <div class="wrap">
+      <div class="head c rv"><p class="eye">Giới thiệu</p><h2 id="h-gt">Một phần mềm, bốn việc lớn</h2><p>NQG-PDF gom những việc tốn thời gian nhất khi xử lý tài liệu hành chính vào một chương trình chạy trên máy tính.</p></div>
+      <div class="cards4">
+        <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Chuyển PDF, scan sang Word/Excel</h3><p>Nhận dạng chữ tiếng Việt trên PDF, ảnh scan, xuất file Word và Excel chỉnh sửa được.</p></article>
+        <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 10v10"/></svg></div><h3>Tái tạo bảng biểu và ô gộp</h3><p>Dò đường kẻ trên ảnh trang, dựng lại bảng có viền, giữ ô gộp hàng, gộp cột như bản gốc.</p></article>
+        <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Chuẩn hóa văn bản theo Nghị định 30</h3><p>Trình bày Quốc hiệu, tên cơ quan, số ký hiệu, trích yếu, nơi nhận theo thể thức Nghị định 30/2020/NĐ-CP.</p></article>
+        <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>29 công cụ PDF tích hợp</h3><p>Ghép, tách, nén, xoay, ký, đánh số trang, bảo vệ PDF... dùng ngay trong cùng một chương trình.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OCR -->
+  <section class="sec" id="tinh-nang" aria-labelledby="h-ocr">
+    <div class="wrap">
+      <div class="head rv"><p class="eye">Tính năng chính</p><h2 id="h-ocr">OCR tiếng Việt: từ bản scan đến file Word</h2><p>Điểm khác biệt của NQG-PDF là kết quả không chỉ có chữ, mà còn giữ bố cục, bảng biểu, con dấu và chữ ký của bản gốc.</p></div>
+      <div class="ocr">
+        <div class="rv">
+          <div class="ba" id="ba" style="--pos:50%">
+            <svg viewBox="0 0 400 500" role="img" aria-label="Minh họa bản scan đầu vào: giấy ngả màu, chữ mờ, trang hơi nghiêng">
+              <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .38  0 0 0 0 .33  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="blur"><feGaussianBlur stdDeviation=".7"/></filter></defs>
+              <rect width="400" height="500" fill="#d9d6cc"/>
+              <g transform="rotate(-1.6 200 250)" filter="url(#blur)">
+                <rect x="28" y="22" width="344" height="456" fill="#efeadc"/>
+                <g fill="#55524a"><rect x="52" y="50" width="110" height="7" rx="2"/><rect x="62" y="63" width="90" height="7" rx="2"/><rect x="238" y="50" width="112" height="7" rx="2"/><rect x="250" y="63" width="90" height="6" rx="2"/><rect x="60" y="86" width="96" height="6" rx="2"/><rect x="242" y="86" width="104" height="6" rx="2" opacity=".8"/>
+                <rect x="140" y="116" width="120" height="10" rx="2"/><rect x="110" y="132" width="180" height="6" rx="2" opacity=".85"/>
+                <rect x="52" y="158" width="296" height="5" rx="2" opacity=".8"/><rect x="52" y="170" width="280" height="5" rx="2" opacity=".75"/><rect x="52" y="182" width="292" height="5" rx="2" opacity=".8"/><rect x="52" y="194" width="200" height="5" rx="2" opacity=".7"/></g>
+                <g stroke="#605c52" stroke-width="1.3" fill="none" opacity=".85"><rect x="52" y="214" width="296" height="112"/><path d="M52 236h296M52 258h296M52 280h296M52 302h296M86 214v112M220 214v112M284 214v112"/></g>
+                <g fill="#5f5b52" opacity=".75"><rect x="60" y="222" width="18" height="5"/><rect x="96" y="222" width="90" height="5"/><rect x="230" y="222" width="40" height="5"/><rect x="292" y="222" width="44" height="5"/><rect x="62" y="244" width="10" height="5"/><rect x="96" y="244" width="110" height="5"/><rect x="230" y="244" width="34" height="5"/><rect x="62" y="266" width="10" height="5"/><rect x="96" y="266" width="96" height="5"/><rect x="230" y="266" width="30" height="5"/><rect x="62" y="288" width="10" height="5"/><rect x="96" y="288" width="104" height="5"/><rect x="230" y="288" width="38" height="5"/><rect x="62" y="310" width="10" height="5"/><rect x="96" y="310" width="80" height="5"/></g>
+                <g fill="#5f5b52" opacity=".7"><rect x="52" y="352" width="60" height="5"/><rect x="52" y="364" width="90" height="4"/><rect x="52" y="374" width="80" height="4"/><rect x="250" y="352" width="90" height="6"/></g>
+                <g opacity=".75"><circle cx="292" cy="404" r="34" fill="none" stroke="#c53b3b" stroke-width="3"/><circle cx="292" cy="404" r="24" fill="none" stroke="#c53b3b" stroke-width="1.5"/><path d="M276 404h32" stroke="#c53b3b" stroke-width="3"/><path d="M262 418c18-20 36 10 58-14" stroke="#2b4aa8" stroke-width="2.4" fill="none"/></g>
+                <rect x="252" y="444" width="84" height="6" fill="#55524a" opacity=".8"/>
+              </g>
+              <rect width="400" height="500" filter="url(#grain)" fill="#fff"/>
+            </svg>
+            <svg class="after" viewBox="0 0 400 500" role="img" aria-label="Minh họa file Word sau chuyển đổi: trang thẳng, chữ rõ, bảng có viền, con dấu giữ dạng ảnh">
+              <rect width="400" height="500" fill="#eef1f7"/>
+              <rect x="28" y="22" width="344" height="456" fill="#fff" stroke="#dde3ee"/>
+              <g fill="#0f172a"><rect x="52" y="50" width="110" height="7" rx="1.5"/><rect x="62" y="63" width="90" height="7" rx="1.5"/><rect x="238" y="50" width="112" height="7" rx="1.5"/><rect x="250" y="63" width="90" height="6" rx="1.5"/><rect x="60" y="86" width="96" height="6" rx="1.5" fill="#334155"/><rect x="242" y="86" width="104" height="6" rx="1.5" fill="#334155"/>
+              <rect x="140" y="116" width="120" height="10" rx="1.5"/><rect x="110" y="132" width="180" height="6" rx="1.5" fill="#334155"/>
+              <g fill="#334155"><rect x="52" y="158" width="296" height="5" rx="1.5"/><rect x="52" y="170" width="296" height="5" rx="1.5"/><rect x="52" y="182" width="296" height="5" rx="1.5"/><rect x="52" y="194" width="200" height="5" rx="1.5"/></g></g>
+              <rect x="52" y="214" width="296" height="22" fill="#e8eefe"/>
+              <g stroke="#0b1f4d" stroke-width="1.2" fill="none"><rect x="52" y="214" width="296" height="112"/><path d="M52 236h296M52 258h296M52 280h296M52 302h296M86 214v112M220 214v112M284 214v112"/></g>
+              <g fill="#0b1f4d"><rect x="60" y="222" width="18" height="5"/><rect x="96" y="222" width="90" height="5"/><rect x="230" y="222" width="40" height="5"/><rect x="292" y="222" width="44" height="5"/></g>
+              <g fill="#334155"><rect x="64" y="244" width="8" height="5"/><rect x="96" y="244" width="110" height="5"/><rect x="230" y="244" width="34" height="5"/><rect x="64" y="266" width="8" height="5"/><rect x="96" y="266" width="96" height="5"/><rect x="230" y="266" width="30" height="5"/><rect x="64" y="288" width="8" height="5"/><rect x="96" y="288" width="104" height="5"/><rect x="230" y="288" width="38" height="5"/><rect x="64" y="310" width="8" height="5"/><rect x="96" y="310" width="80" height="5"/></g>
+              <g fill="#334155"><rect x="52" y="352" width="60" height="5"/><rect x="52" y="364" width="90" height="4"/><rect x="52" y="374" width="80" height="4"/></g><rect x="250" y="352" width="90" height="6" fill="#0f172a"/>
+              <rect x="246" y="364" width="94" height="80" fill="none" stroke="#2554e8" stroke-width="1" stroke-dasharray="4 3"/>
+              <g><circle cx="292" cy="404" r="34" fill="none" stroke="#d63b3b" stroke-width="3"/><circle cx="292" cy="404" r="24" fill="none" stroke="#d63b3b" stroke-width="1.5"/><path d="M276 404h32" stroke="#d63b3b" stroke-width="3"/><path d="M262 418c18-20 36 10 58-14" stroke="#2b4aa8" stroke-width="2.4" fill="none"/></g>
+              <rect x="252" y="452" width="84" height="6" fill="#0f172a"/>
+              <g font-family="Be Vietnam Pro,sans-serif" font-size="10" font-weight="600"><rect x="300" y="200" width="68" height="18" rx="5" fill="#2554e8"/><text x="334" y="212.5" text-anchor="middle" fill="#fff">Bảng thật</text><rect x="300" y="340" width="68" height="18" rx="5" fill="#2554e8"/><text x="334" y="352.5" text-anchor="middle" fill="#fff">Dấu dạng ảnh</text></g>
+            </svg>
+            <div class="handle" aria-hidden="true"></div>
+            <span class="tag t1">BẢN SCAN</span><span class="tag t2">FILE WORD</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh bản scan và file Word sau chuyển đổi">
+          </div>
+          <p class="ba-note">Hình minh họa. Kéo thanh giữa để so sánh trước và sau.</p>
+        </div>
+        <div class="hl">
+          <div class="rv"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><p><b>Giữ bố cục trang</b><span>Ghi lại vị trí từng dòng, giữ thứ tự và bố cục như bản PDF. Trang nghiêng được nhận hướng và xoay 90°, 180°, 270°.</span></p></div>
+          <div class="rv"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><p><b>Bảng biểu có viền, đúng số cột</b><span>Giữ ô gộp, hàng tiêu đề in đậm, nối ô bị tách qua trang. Bảng có thể tải riêng ra Excel.</span></p></div>
+          <div class="rv"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M8 20h8M12 16v4"/></svg></span><p><b>Con dấu và chữ ký dạng ảnh</b><span>Vùng mực đỏ, mực xanh được cắt thành ảnh và đặt đúng vị trí, không đọc nhầm thành chữ. Đây là hình ảnh, không phải chữ ký số.</span></p></div>
+          <div class="rv"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16z"/></svg></span><p><b>Đối chiếu và sửa trước khi tải</b><span>Màn hình hai cột: ảnh trang gốc bên trái, văn bản bên phải. Chữ đã hiệu chỉnh được đánh dấu để kiểm tra lại.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. QUY TRÌNH -->
+  <section class="sec dark" id="ben-trong" aria-labelledby="h-qt">
+    <span id="nqg-pdf" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="head c rv"><p class="eye">Bên trong NQG-PDF</p><h2 id="h-qt">Quy trình xử lý 4 bước</h2><p>Chạy trên CPU của máy văn phòng, xử lý từng trang và giải phóng bộ nhớ sau mỗi trang.</p></div>
+      <ol class="flow" style="list-style:none;margin:0;padding:0">
+        <li class="st rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg></div><h3>Nạp tài liệu</h3><p>Kéo thả nhiều PDF, JPG, PNG cùng lúc, sắp xếp thứ tự trước khi chuyển.</p></li>
+        <li class="st rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 9h8M8 12h8M8 15h5"/></svg></div><h3>Nhận dạng OCR</h3><p>Xoay trang đúng chiều, đọc chữ tiếng Việt có dấu, tách vùng con dấu, dò bảng.</p></li>
+        <li class="st rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M15.5 9h3M15.5 12h3M15.5 15h2"/></svg></div><h3>Đối chiếu và hiệu chỉnh</h3><p>Xem song song trang gốc và văn bản, sửa trực tiếp, khôi phục chữ gốc khi cần.</p></li>
+        <li class="st rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M12 11v6M9 14l3 3 3-3"/></svg></div><h3>Xuất Word/Excel</h3><p>Tải file Word đã trình bày theo Nghị định 30, kèm ảnh con dấu; bảng tải riêng ra Excel.</p></li>
+      </ol>
+      <div class="facts rv">
+        <div><b>CPU</b><span>Không cần card đồ họa</span></div>
+        <div><b>300 trang</b><span>Mỗi lượt, tổng tối đa 80 MB</span></div>
+        <div><b>PDF, JPG, PNG</b><span>Định dạng đầu vào</span></div>
+        <div><b>.docx, .xlsx</b><span>Định dạng kết quả</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 29 CÔNG CỤ -->
+  <section class="sec gray" id="cong-cu" aria-labelledby="h-cc">
+    <div class="wrap">
+      <div class="head c rv"><p class="eye">Công cụ PDF</p><h2 id="h-cc">29 công cụ PDF tích hợp</h2><p>Các công cụ có sẵn trong NQG-PDF, chia theo 5 nhóm.</p></div>
+      <div class="groups" id="groups"></div>
+    </div>
+  </section>
+
+  <!-- 7. BẢO MẬT -->
+  <section class="sec" id="bao-mat" aria-labelledby="h-bm">
+    <div class="wrap">
+      <div class="head rv"><p class="eye">Bảo mật dữ liệu</p><h2 id="h-bm">Tài liệu của anh chị ở đâu khi dùng NQG-PDF?</h2><p>NQG-PDF được thiết kế cho máy tính xử lý tài liệu nội bộ. Dưới đây là phạm vi xử lý cụ thể.</p></div>
+      <div class="sec4">
+        <div class="sp rv"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><h3>OCR xử lý cục bộ trên máy</h3><p>Nhận dạng, hiệu chỉnh và xuất file đều chạy trên máy tính. Giao diện mở trên trình duyệt tại địa chỉ nội bộ <code>127.0.0.1</code>, chỉ máy đó truy cập được.</p></div></div>
+        <div class="sp rv"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V7z"/><path d="M9 12h6"/></svg></span><div><h3>Không tự động gửi tài liệu ra ngoài</h3><p>Phần mềm không tải tài liệu lên máy chủ bên ngoài, không cần tài khoản đăng nhập.</p></div></div>
+        <div class="sp rv"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><h3>Dữ liệu tạm lưu tại máy</h3><p>Bản tạm của mỗi lượt chuyển đổi nằm trong thư mục dữ liệu của chương trình, trong <code>AppData</code> của tài khoản Windows đang dùng. Có thể xóa sau khi đã tải kết quả về.</p></div></div>
+        <div class="sp warn rv"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><div><h3>Khi dùng Gemini, ChatGPT, Claude</h3><p>Các nút trợ lý AI mở dịch vụ bên ngoài. Nội dung chỉ rời khỏi máy khi người dùng chủ động sao chép và gửi vào các dịch vụ này. Nên cân nhắc với tài liệu mật.</p></div></div>
+      </div>
+      <p class="scope rv"><b>Phạm vi ngoại tuyến:</b> nhận dạng OCR, chuyển đổi Word/Excel và các công cụ PDF chạy không cần Internet. Internet chỉ cần khi tải phần mềm, kiểm tra phiên bản mới hoặc dùng trợ lý AI bên ngoài.</p>
+    </div>
+  </section>
+
+  <!-- 8. TẢI VỀ -->
+  <section class="sec gray" id="tai-ve" aria-labelledby="h-dl">
+    <div class="wrap">
+      <div class="head c rv"><p class="eye">Tải về</p><h2 id="h-dl">Tải NQG-PDF <span data-ver>1.1.0</span> Pro</h2><p>Miễn phí hoàn toàn. “Pro” là tên phiên bản đầy đủ tính năng, không có gói trả phí.</p></div>
+      <div class="dl">
+        <div class="dlc rv">
+          <div class="top"><img src="nqgpdf.webp" width="64" height="64" alt="Logo NQG-PDF" loading="lazy"><div><h3>NQG-PDF <span data-ver>1.1.0</span> Pro</h3><div class="vtag"><span>Phát hành 30/11/2026</span><span>Windows 10/11 64-bit</span><span>Miễn phí</span></div></div></div>
+          <div class="dlbtn">
+            <a class="btn btn-w" href="https://github.com/admin-vn/nqg-pdf/releases/latest/download/NQG-PDF-1.1.0-Pro-Setup.exe"><span><svg aria-hidden="true"><use href="#i-dl"/></svg>Bản cài đặt EXE</span><small>168 MB · NQG-PDF-1.1.0-Pro-Setup.exe</small></a>
+            <a class="btn btn-g" href="https://github.com/admin-vn/nqg-pdf/releases/latest/download/NQG-PDF-1.1.0-Pro.zip"><span><svg aria-hidden="true"><use href="#i-dl"/></svg>Bản Portable ZIP</span><small>209 MB · NQG-PDF-1.1.0-Pro.zip</small></a>
+          </div>
+          <div class="files">
+            <div class="file"><div class="r"><b>SHA256 · Setup.exe</b><button type="button" class="copy" data-copy-text="97B30FA435875D3128A63F5093FB9C89F62DD5FD0D2EE334CF95E670C4878791">Sao chép</button></div><code>97B30FA435875D3128A63F5093FB9C89F62DD5FD0D2EE334CF95E670C4878791</code></div>
+            <div class="file"><div class="r"><b>SHA256 · Portable.zip</b><button type="button" class="copy" data-copy-text="FAEEDC3C51A164E265B308DF3FB39154FAE30F1C67412C74C0FDA16385461FEA">Sao chép</button></div><code>FAEEDC3C51A164E265B308DF3FB39154FAE30F1C67412C74C0FDA16385461FEA</code></div>
+          </div>
+          <p class="note">Đã quét bằng Microsoft Defender ngày 30/11/2026, không phát hiện mối đe dọa. Tệp tải trực tiếp từ <a href="https://github.com/admin-vn/nqg-pdf/releases/latest" style="color:#fff">trang phát hành GitHub</a>.</p>
+        </div>
+        <div class="side">
+          <div class="box rv"><h3>Cấu hình máy</h3>
+            <table class="req"><tbody>
+              <tr><th scope="row">Hệ điều hành</th><td>Windows 10, 11 (64-bit)</td></tr>
+              <tr><th scope="row">RAM tối thiểu</th><td>4 GB</td></tr>
+              <tr><th scope="row">RAM khuyến nghị</th><td>8 GB</td></tr>
+              <tr><th scope="row">Ổ đĩa trống</th><td>Tối thiểu 1 GB</td></tr>
+              <tr><th scope="row">Không cần</th><td>Card đồ họa, quyền Administrator</td></tr>
+            </tbody></table>
+          </div>
+          <div class="box rv"><h3>Kiểm tra file sau khi tải</h3>
+            <p>Mở PowerShell tại thư mục chứa tệp vừa tải, chạy lệnh:</p>
+            <div class="cmd"><code id="cmdHash">Get-FileHash .\NQG-PDF-1.1.0-Pro-Setup.exe -Algorithm SHA256</code><button type="button" class="copy" data-copy="#cmdHash">Sao chép</button></div>
+            <p>So mã nhận được với mã SHA256 bên cạnh. Trùng khớp nghĩa là tệp nguyên vẹn, không bị sửa đổi khi tải.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. HƯỚNG DẪN + FAQ -->
+  <section class="sec" id="huong-dan" aria-labelledby="h-hd">
+    <span id="cai-dat" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="head c rv"><p class="eye">Hướng dẫn</p><h2 id="h-hd">Cài đặt và câu hỏi thường gặp</h2></div>
+      <div class="guide">
+        <div class="box rv"><h3>Bản cài đặt EXE</h3><ol><li>Chạy <b>NQG-PDF-1.1.0-Pro-Setup.exe</b>, bấm Tiếp và làm theo hướng dẫn.</li><li>Không cần quyền Administrator, phần mềm cài vào tài khoản người dùng.</li><li>Mở NQG-PDF từ biểu tượng trên màn hình. Giao diện hiện trên trình duyệt có sẵn (Edge, Cốc Cốc, Chrome).</li></ol></div>
+        <div class="box rv"><h3>Bản Portable ZIP</h3><ol><li>Giải nén <b>NQG-PDF-1.1.0-Pro.zip</b> ra một thư mục (không chạy trực tiếp trong file nén).</li><li>Mở <b>NQG-PDF.exe</b> trong thư mục vừa giải nén.</li><li>Chỉ bấm mở một lần và chờ vài giây để giao diện hiện lên.</li></ol></div>
+      </div>
+      <div class="faq" id="faq">
+        <details class="rv"><summary>NQG-PDF có miễn phí không?</summary><div class="a"><p>Có. NQG-PDF miễn phí hoàn toàn cho cộng đồng. “Pro” là tên phiên bản đầy đủ tính năng, không có gói trả phí hay giới hạn dùng thử. Việc ủng hộ tác giả là tự nguyện.</p></div></details>
+        <details class="rv"><summary>Có cần Internet không?</summary><div class="a"><p>Không cần cho nhận dạng OCR, chuyển đổi Word/Excel và các công cụ PDF. Internet chỉ cần khi tải phần mềm, kiểm tra phiên bản mới hoặc dùng trợ lý AI bên ngoài (Gemini, ChatGPT, Claude).</p></div></details>
+        <details class="rv"><summary>Có cần cài Microsoft Office không?</summary><div class="a"><p>Không cần để chuyển đổi. Để mở và chỉnh sửa file kết quả .docx, .xlsx, máy cần Microsoft Word, Excel hoặc phần mềm tương thích như LibreOffice, WPS Office.</p></div></details>
+        <details class="rv"><summary>Có chạy trên máy cấu hình thấp không?</summary><div class="a"><p>NQG-PDF chạy trên CPU, không cần card đồ họa. Cấu hình tối thiểu là Windows 10/11 64-bit, RAM 4 GB; khuyến nghị 8 GB. Máy yếu vẫn chạy được nhưng tài liệu nhiều trang sẽ xử lý lâu hơn. Mỗi lượt tối đa 300 trang, tổng 80 MB.</p></div></details>
+        <details class="rv"><summary>Tài liệu có được gửi lên Internet không?</summary><div class="a"><p>Phần mềm không tự động gửi tài liệu lên máy chủ bên ngoài. Nội dung chỉ rời khỏi máy khi người dùng chủ động sao chép và gửi vào dịch vụ AI bên ngoài. Bản tạm nằm trong thư mục dữ liệu của chương trình ở AppData, có thể xóa khi không cần.</p></div></details>
+        <details class="rv"><summary>Cách cài đặt bản EXE?</summary><div class="a"><p>Chạy tệp Setup, làm theo hướng dẫn, không cần quyền Administrator. Vì phần mềm chưa có chữ ký số, Windows SmartScreen có thể hiện cảnh báo: sau khi đã kiểm tra mã SHA256 khớp, bấm “More info” rồi “Run anyway”.</p></div></details>
+        <details class="rv"><summary>Cách sử dụng bản Portable?</summary><div class="a"><p>Giải nén file ZIP ra một thư mục, mở NQG-PDF.exe bên trong. Bản Portable không cần cài đặt, có thể chép sang máy khác để dùng.</p></div></details>
+        <details class="rv"><summary>Khi gặp lỗi thì liên hệ ở đâu?</summary><div class="a"><p>Gửi mô tả lỗi và ảnh chụp màn hình vào <a href="https://zalo.me/g/mzkqk31owwgvojfmddqn" target="_blank" rel="noopener">nhóm Zalo người dùng</a>.</p><p>Một số lỗi thường gặp: nếu chương trình không lên, đừng bấm mở nhiều lần; đóng NQG-PDF trong Task Manager rồi mở lại một lần. Nếu trình duyệt không tự mở, vào địa chỉ <b>127.0.0.1:18765</b>.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. TÁC GIẢ -->
+  <section class="sec gray" id="tac-gia" aria-labelledby="h-tg">
+    <span id="ung-ho" aria-hidden="true"></span><span id="lien-he" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="head c rv"><p class="eye">Tác giả và liên hệ</p><h2 id="h-tg">Đồng hành cùng NQG-PDF</h2><p>Sự ủng hộ của cộng đồng giúp duy trì và phát triển những công cụ miễn phí hữu ích.</p></div>
+      <div class="au">
+        <div class="prof rv">
+          <img class="av" src="avatar.webp" width="120" height="120" alt="Ảnh tác giả Nguyễn Quang Giàu" loading="lazy" decoding="async">
+          <h3>Nguyễn Quang Giàu</h3>
+          <a class="org" href="https://www.dhsphue.edu.vn/" target="_blank" rel="noopener"><img src="dhsp.webp" width="22" height="22" alt="" aria-hidden="true" loading="lazy">Trường Đại học Sư phạm, Đại học Huế</a>
+          <blockquote>“Mỗi phần mềm ở đây đều xuất phát từ những công việc xử lý hằng ngày, được phát triển để giảm bớt thao tác thủ công, tiết kiệm thời gian và nâng cao hiệu quả công việc.”</blockquote>
+        </div>
+        <div class="donate rv">
+          <img class="qr" src="qr.png" width="420" height="375" alt="Mã VietQR ủng hộ tác giả, ngân hàng MB Bank" loading="lazy" decoding="async">
+          <div class="bank">
+            <div class="row"><span>Ngân hàng</span><b>MB Bank</b></div>
+            <div class="row"><span>Chủ tài khoản</span><b>NGUYỄN QUANG GIÀU</b></div>
+            <div class="row"><span>Số tài khoản</span><div class="v"><b id="stk" style="font-family:var(--mono)">6222868222</b><button type="button" class="copy" data-copy="#stk">Sao chép</button></div></div>
+            <div class="row"><span>Nội dung</span><div class="v"><b id="nd">Ung ho phan mem NQG</b><button type="button" class="copy" data-copy="#nd">Sao chép</button></div></div>
+          </div>
+        </div>
+        <div class="ct rv">
+          <h3>Hỗ trợ người dùng</h3>
+          <p>Báo lỗi, góp ý tính năng hoặc nhận thông báo phiên bản mới.</p>
+          <a class="crow" href="https://zalo.me/g/mzkqk31owwgvojfmddqn" target="_blank" rel="noopener"><span class="i">Zalo</span><span><b>Nhóm Zalo người dùng</b><small>Hỗ trợ, góp ý, nhận bản mới</small></span></a>
+          <a class="crow" href="https://admin-vn.github.io/"><span class="i" style="background:#fff"><svg width="30" height="30" aria-hidden="true"><use href="#logo"/></svg></span><span><b>NQG Software Hub</b><small>Các phần mềm khác của tác giả</small></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 11. FOOTER -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="grid">
+      <div><a class="brand" href="https://admin-vn.github.io/"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>NQG-PDF</b><small>NQG Software Hub</small></span></a><p>Phần mềm OCR tiếng Việt, chuyển PDF và ảnh scan sang Word, Excel, chuẩn hóa văn bản hành chính theo Nghị định 30. Miễn phí cho cộng đồng.</p></div>
+      <div><h4>Điều hướng</h4><ul><li><a href="https://admin-vn.github.io/">Trang chủ</a></li><li><a href="#gioi-thieu">Giới thiệu</a></li><li><a href="#tinh-nang">Tính năng</a></li><li><a href="#ben-trong">Bên trong NQG-PDF</a></li><li><a href="#huong-dan">Hướng dẫn</a></li><li><a href="#tai-ve">Tải về</a></li></ul></div>
+      <div><h4>Phiên bản</h4><ul><li class="ver">NQG-PDF <span data-ver>1.1.0</span> Pro</li><li class="ver">Phát hành 30/11/2026</li><li><a href="https://github.com/admin-vn/nqg-pdf/releases/latest">Trang phát hành GitHub</a></li><li><a href="#cong-cu">29 công cụ PDF</a></li></ul></div>
+      <div><h4>Liên hệ, hỗ trợ</h4><ul><li><a href="https://zalo.me/g/mzkqk31owwgvojfmddqn" target="_blank" rel="noopener">Nhóm Zalo người dùng</a></li><li><a href="#tac-gia">Ủng hộ tác giả</a></li><li><a href="#faq">Câu hỏi thường gặp</a></li></ul></div>
+    </div>
+    <div class="nq-stats" id="nqStats" hidden aria-label="Thống kê lượt xem và lượt tải"></div>
+    <div class="bottom"><span>© 2026 NQG-PDF · Tác giả: Nguyễn Quang Giàu</span><span>Một sản phẩm của NQG Software Hub</span></div>
+  </div>
+</footer>
 
 <script>
 (function(){
-  var tabs=[].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
-  function show(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length],true);}});});
-  show(tabs[0]);
-})();
-document.getElementById('copyStk').addEventListener('click', function () {
-  var b = this, el = document.getElementById('stk');
-  function done(){ b.textContent = 'Đã sao chép'; setTimeout(function(){ b.textContent = 'Sao chép'; }, 1600); }
-  function pick(){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Nhấn Ctrl+C'; }
-  try { navigator.clipboard.writeText(el.textContent).then(done, pick); } catch (e) { pick(); }
-});
-document.getElementById('copyCmd').addEventListener('click', function () {
-  var b = this, el = document.getElementById('cmdHash');
-  function pick(){ var r = document.createRange(); r.selectNodeContents(el); var x = getSelection(); x.removeAllRanges(); x.addRange(r); b.textContent = 'Nhấn Ctrl+C'; }
-  try { navigator.clipboard.writeText(el.textContent).then(function(){ b.textContent = 'Đã sao chép'; setTimeout(function(){ b.textContent = 'Sao chép'; }, 1600); }, pick); } catch (e) { pick(); }
-});
-</script>
+  // 29 công cụ: danh sách theo phần mềm thực tế
+  var I={
+    merge:'<path d="M8 3v6a4 4 0 0 0 4 4h0a4 4 0 0 1 4 4v4M16 3v6a4 4 0 0 1-4 4"/>',
+    split:'<path d="M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4"/>',
+    del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    pages:'<rect x="4" y="3" width="11" height="14" rx="1.5"/><path d="M9 21h9a2 2 0 0 0 2-2V8"/>',
+    sort:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M14 6h4a2 2 0 0 1 2 2v3M10 18H6a2 2 0 0 1-2-2v-3"/>',
+    rotate:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
+    crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/>',
+    compress:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+    repair:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-2.4z"/>',
+    ocr:'<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 10h8M8 14h5"/>',
+    img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+    word:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13l1.5 5 2.5-4 2.5 4 1.5-5"/>',
+    xls:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M9 13l5 5M14 13l-5 5"/>',
+    ppt:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M8 12V8h3a2 2 0 0 1 0 4z"/>',
+    pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 17v-4h1.5a1.5 1.5 0 0 1 0 3H8"/>',
+    text:'<path d="M4 6h16M4 10h16M4 14h10M4 18h7"/>',
+    num:'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+    wm:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    edit:'<path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16z"/>',
+    sign:'<path d="M3 17c3-6 5-6 6-3s3 3 5-1 4-3 7 0M3 21h18"/>',
+    form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    cmp:'<rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/>',
+    ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>'
+  };
+  var G=[
+    ['Sắp xếp và tổ chức PDF',[['Ghép PDF','merge'],['Tách PDF','split'],['Xóa trang','del'],['Trích xuất trang','pages'],['Sắp xếp trang','sort'],['Xoay PDF','rotate'],['Cắt lề PDF','crop']]],
+    ['Tối ưu và sửa chữa PDF',[['Nén PDF (giảm dung lượng)','compress'],['Sửa chữa PDF','repair'],['OCR PDF','ocr']]],
+    ['Chuyển đổi định dạng',[['Ảnh sang PDF','img'],['PDF sang ảnh','img'],['PDF sang Word','word'],['PDF sang Excel','xls'],['Word sang PDF','pdf'],['Excel sang PDF','pdf'],['PDF sang PowerPoint','ppt'],['Trích văn bản','text'],['Trích ảnh','img']]],
+    ['Chỉnh sửa và ký PDF',[['Đánh số trang','num'],['Chèn chữ mờ','wm'],['Chỉnh sửa PDF','edit'],['Chèn chữ ký, con dấu','sign'],['Điền biểu mẫu','form'],['Thông tin tệp','info']]],
+    ['Bảo mật và AI',[['Mở khóa PDF','unlock'],['Bảo vệ PDF','lock'],['So sánh PDF','cmp'],['Tóm tắt, dịch bằng AI','ai']]]
+  ];
+  var gEl=document.getElementById('groups'),total=0;
+  gEl.innerHTML=G.map(function(g){total+=g[1].length;return '<div class="grp rv"><h3>'+g[0]+' <small>'+g[1].length+'</small></h3><ul class="tools">'+g[1].map(function(t){return '<li><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[t[1]]+'</svg></span>'+t[0]+'</li>'}).join('')+'</ul></div>'}).join('');
+  if(total!==29&&window.console)console.warn('Số công cụ: '+total);
 
-<div id="nqlb" role="dialog" aria-label="Ảnh tác giả"><img alt="Ảnh Nguyễn Quang Giàu" src="avatar_full.webp"></div>
-<script>(function(){var lb=document.getElementById('nqlb');
-document.querySelectorAll('.logo.ph,.avatar,.st-ava').forEach(function(e){e.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();lb.classList.add('on')})});
-lb.addEventListener('click',function(){lb.classList.remove('on')});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')})})();</script>
-<script>(function(){var CUR='1.1.0';
-fetch('https://raw.githubusercontent.com/admin-vn/nqg-pdf/main/version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-var v=(j&&j.version||'').trim();if(!/^\d+(\.\d+)+$/.test(v)||v===CUR)return;
-var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.nodeValue.indexOf(CUR)>-1)n.nodeValue=n.nodeValue.split(CUR).join(v)}
-document.title=document.title.split(CUR).join(v);
-document.querySelectorAll('[alt],[aria-label]').forEach(function(e){['alt','aria-label'].forEach(function(a){var x=e.getAttribute(a);if(x&&x.indexOf(CUR)>-1)e.setAttribute(a,x.split(CUR).join(v))})});
-}).catch(function(){})})();</script>
-<script>(function(){var L=[].slice.call(document.querySelectorAll('.nav ul a[href^="#"]'));
-var T=L.map(function(a){return document.querySelector(a.getAttribute('href'))});
-function f(){var y=window.scrollY+120,k=-1;T.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)k=i});L.forEach(function(a,i){a.classList.toggle('on',i===k)})}
-window.addEventListener('scroll',f,{passive:true});f()})();</script>
+  // Header, menu
+  var hdr=document.getElementById('hdr'),bg=document.getElementById('burger'),nav=document.getElementById('nav');
+  var sc=function(){hdr.classList.toggle('scrolled',window.scrollY>10)};sc();window.addEventListener('scroll',sc,{passive:true});
+  var cl=function(){hdr.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.setAttribute('aria-label','Mở menu')};
+  bg.addEventListener('click',function(){var o=hdr.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Đóng menu':'Mở menu')});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))cl()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
+  var L=[].slice.call(nav.querySelectorAll('a[href^="#"]:not(.btn)'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+    ['gioi-thieu','tinh-nang','ben-trong','huong-dan','tai-ve'].forEach(function(id){var e=document.getElementById(id);if(e)io.observe(e)});
+    if(!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline:view()'))){
+      var rv=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');rv.unobserve(en.target)}})},{rootMargin:'0px 0px -6% 0px'});
+      document.querySelectorAll('.rv').forEach(function(e){rv.observe(e)});
+    }
+  } else document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
 
-<style>.sha code{word-break:break-all;font-size:12px}</style>
-<style>
-.apps{max-width:820px;margin-inline:auto}
-.app.appx{padding:20px 22px;gap:12px;border:2px solid transparent;border-radius:24px;
- background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(245,240,255,.94)) padding-box,conic-gradient(from var(--nqa),#22d3ee,#a78bfa,#f472b6,#fb923c,#22d3ee) border-box;animation:nqspin 8s linear infinite;box-shadow:0 18px 40px -22px rgba(91,33,182,.55)}
-.app.appx:hover{transform:translateY(-3px)}
-.app-btns{display:flex;flex-wrap:wrap;gap:10px}
-.app-btns a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14.5px;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.app-btns .ab1{color:#fff;background:linear-gradient(90deg,#6366f1,#d946ef);box-shadow:0 10px 22px -10px rgba(99,102,241,.9)}
-.app-btns .ab2{color:#fff;background:linear-gradient(90deg,#06b6d4,#10b981);box-shadow:0 10px 22px -10px rgba(16,185,129,.9)}
-.app-btns a:hover{transform:translateY(-2px)}
-.app-btns svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:reduce){.app.appx{animation:none}}
-</style>
-<style>
-.nq-stats{display:flex;gap:10px;flex-wrap:wrap;width:100%;justify-content:center}
-.nq-stats .st{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:#fff;border:1px solid #dfe3ee;box-shadow:0 2px 8px -4px rgba(15,23,42,.15);font-size:14px;color:#334155;font-weight:600;white-space:nowrap}
-.nq-stats b{font-family:var(--f-mono,ui-monospace,monospace);color:#1d4ed8;font-weight:700}
-.nq-stats i{width:4px;height:4px;border-radius:50%;background:#cbd5e1;display:inline-block}
-.nq-stats .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
-.nq-stats svg{width:15px;height:15px;fill:none;stroke:#2563eb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:480px){.nq-stats .st{font-size:13px;padding:6px 12px}}
-</style>
-<script>
-(function(){
-  var box=document.getElementById('nqStats'); if(!box) return;
-  var NS='nqg-hub-admin-vn', API='https://api.counterapi.dev/v1/'+NS+'/';
-  var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  var g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value};
-  var Y=g('year'),M=g('month'),D=g('day');
-  var keys={d:Y+M+D,m:Y+M,y:Y};
-  var fmt=function(n){return Number(n||0).toLocaleString('vi-VN')};
-  var cal='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
-  box.innerHTML='<span class="st"><span class="live" aria-hidden="true"></span>Hôm nay: <b id="sv-d">…</b> xem <i></i> <b id="sd-d">…</b> tải</span>'+
-    '<span class="st">'+cal+'Tháng '+(+M)+': <b id="sv-m">…</b> xem <i></i> <b id="sd-m">…</b> tải</span>'+
-    '<span class="st">'+cal+'Năm '+Y+': <b id="sv-y">…</b> xem <i></i> <b id="sd-y">…</b> tải</span>';
-  var hit=function(kind,up){return Promise.all(['d','m','y'].map(function(k){
-      return fetch(API+kind+'-'+keys[k]+(up?'/up':'')).then(function(r){return r.ok?r.json():{count:0}}).then(function(j){
-        var e=document.getElementById('s'+kind+'-'+k); if(e) e.textContent=fmt(j&&j.count);});
-    }))};
-  var seen=false; try{seen=sessionStorage.getItem('nqg-seen-'+keys.d)}catch(e){}
-  hit('v',!seen).then(function(){try{sessionStorage.setItem('nqg-seen-'+keys.d,'1')}catch(e){}}).catch(function(){box.style.display='none'});
-  hit('d',false).catch(function(){});
-  document.addEventListener('click',function(ev){
-    var a=ev.target.closest&&ev.target.closest('a[href*="/releases/"]'); if(!a) return;
-    ['d','m','y'].forEach(function(k){try{fetch(API+'d-'+keys[k]+'/up',{keepalive:true})}catch(e){}});
+  // So sánh trước, sau
+  var ba=document.getElementById('ba');
+  if(ba){var r=ba.querySelector('input');r.addEventListener('input',function(){ba.style.setProperty('--pos',r.value+'%')});}
+
+  // Sao chép
+  document.querySelectorAll('.copy').forEach(function(b){
+    var lb=b.textContent;
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy-text');if(!t){var el=document.querySelector(b.getAttribute('data-copy'));if(!el)return;t=el.textContent.trim()}
+      var done=function(){b.textContent='Đã chép';b.classList.add('ok');setTimeout(function(){b.textContent=lb;b.classList.remove('ok')},1600)};
+      var fb=function(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)};
+      if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,fb);else fb();
+    });
   });
-})();
-</script>
-<style>
-#cd-1 .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
-#cd-1 .kpis .k-acc{--c:#f472b6}
-@media (max-width:1100px){#cd-1 .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){#cd-1 .kpis{grid-template-columns:1fr}}
-</style>
-<style>.st-more blockquote{text-align:justify!important;text-justify:inter-word;hyphens:none}</style>
-<style>
-/* canh đều toàn bộ chữ nội dung */
-main p,main li,main blockquote,.gt-vals p,.gt-feats li,.pt-list,.st-more blockquote,.hero .lead{text-align:justify!important;text-justify:inter-word;hyphens:none}
-.dl-info p{text-align:left!important}
-@media (max-width:700px){main p,main li,main blockquote,.gt-vals p,.gt-feats li{text-align:justify!important}}
-</style>
-<style>
-/* DEMO: header + hero mới */
-.xn{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
-.xn.scrolled{border-color:#e2e8f0;box-shadow:0 4px 20px -14px rgba(15,23,42,.35)}
-.xn-in{width:min(1200px,100% - 32px);margin-inline:auto;height:70px;display:flex;align-items:center;gap:18px}
-.xn-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0f172a;flex:none}
-.xn-brand svg{width:40px;height:40px}
-.xn-brand b{display:block;font-size:18px;font-weight:800;line-height:1.1;color:#0b1f4d}
-.xn-brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#2554e8}
-.xn-nav{margin-left:auto;display:flex;align-items:center;gap:2px}
-.xn-nav a{padding:8px 12px;border-radius:9px;text-decoration:none;color:#334155;font-weight:600;font-size:15px;white-space:nowrap}
-.xn-nav a:hover,.xn-nav a.on{color:#2554e8;background:#e8eefe}
-.xb{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:background .2s,transform .2s,box-shadow .2s,border-color .2s;white-space:nowrap}
-.xb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.xb-p{background:#2554e8;color:#fff!important;box-shadow:0 10px 22px -10px rgba(37,84,232,.85)}
-.xb-p:hover{background:#1b43c4;transform:translateY(-1px)}
-.xb-o{background:#fff;color:#0b1f4d;border-color:#cbd5e1}
-.xb-o:hover{border-color:#2554e8;color:#2554e8}
-.xn-cta{margin-left:6px;letter-spacing:.02em}
-.xn-mcta{display:none!important}
-.xn-burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;align-items:center;justify-content:center}
-.xn-burger span,.xn-burger span::before,.xn-burger span::after{display:block;width:20px;height:2px;background:#0b1f4d;border-radius:2px;position:relative;transition:transform .25s,background .25s}
-.xn-burger span::before,.xn-burger span::after{content:"";position:absolute;left:0}
-.xn-burger span::before{top:-6px}.xn-burger span::after{top:6px}
-.xn.open .xn-burger span{background:transparent}
-.xn.open .xn-burger span::before{transform:translateY(6px) rotate(45deg)}
-.xn.open .xn-burger span::after{transform:translateY(-6px) rotate(-45deg)}
-.xh{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin:22px 0 28px;padding:48px 44px;border-radius:28px;overflow:hidden;background:radial-gradient(60% 70% at 90% 0%,rgba(37,84,232,.14),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(11,31,77,.10),transparent 70%),#fff;border:1px solid #e2e8f0;box-shadow:0 2px 4px rgba(15,23,42,.04),0 30px 60px -30px rgba(11,31,77,.35)}
-.xh::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,31,77,.14) 1px,transparent 1.2px);background-size:22px 22px;mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000 30%,transparent 80%);pointer-events:none}
-.xh>*{position:relative}
-.xh-eye{margin:0 0 14px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2554e8;text-align:left!important}
-.xh h1{margin:0 0 16px;font-size:clamp(1.9rem,2.9vw,2.7rem);line-height:1.15;font-weight:800;color:#0b1f4d;letter-spacing:-.02em}
-.xh h1 span{color:#2554e8}
-.xh-lead{margin:0 0 22px;font-size:16.5px;line-height:1.7;color:#475569;text-align:justify!important}
-.xh-ben{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
-.xh-ben li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;text-align:left!important}
-.xh-ben .i{flex:none;width:36px;height:36px;border-radius:10px;background:#0b1f4d;display:grid;place-items:center}
-.xh-ben svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.xh-ben b{font-size:15px;color:#0b1f4d;line-height:1.25}
-.xh-ben small{font-size:13px;color:#64748b;line-height:1.3;margin-left:auto;text-align:right}
-.xh-btns{display:flex;gap:12px;flex-wrap:wrap}
-.xh-meta{margin:16px 0 0;font-family:var(--f-mono,ui-monospace,monospace);font-size:12.5px;color:#64748b;text-align:left!important}
-.xh-pic{perspective:1600px}
-.xh-win{border-radius:16px;overflow:hidden;background:#fff;border:1px solid #e2e8f0;transform:rotateY(-6deg) rotateX(2deg);box-shadow:0 2px 6px rgba(11,31,77,.08),0 30px 60px -20px rgba(11,31,77,.45),0 60px 120px -40px rgba(37,84,232,.35);transition:transform .5s}
-.xh-pic:hover .xh-win{transform:rotateY(-3deg) rotateX(1deg)}
-.xh-bar{display:flex;align-items:center;gap:6px;padding:9px 13px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
-.xh-bar i{width:10px;height:10px;border-radius:50%}.xh-bar i:nth-child(1){background:#f87171}.xh-bar i:nth-child(2){background:#fbbf24}.xh-bar i:nth-child(3){background:#34d399}
-.xh-bar span{margin-left:8px;font-size:12px;font-weight:600;color:#64748b;font-family:var(--f-mono,ui-monospace,monospace)}
-.xh-win img{display:block;width:100%;height:auto}
-@media (max-width:1180px){.xn-nav a{padding:8px 8px;font-size:14px}}
-@media (max-width:1040px){
-  .xn-burger{display:inline-flex}.xn-cta{display:none}
-  .xn-nav{position:fixed;left:0;right:0;top:70px;flex-direction:column;align-items:stretch;gap:2px;padding:12px 16px 20px;background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 20px 30px -20px rgba(15,23,42,.3);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
-  .xn.open .xn-nav{opacity:1;visibility:visible;transform:none}
-  .xn-nav a{padding:12px 14px;font-size:16px}
-  .xn-mcta{display:inline-flex!important;margin-top:8px}
-  .xh{grid-template-columns:1fr;padding:32px 24px;gap:32px}
-  .xh-win{transform:none}.xh-pic{perspective:none}
-}
-@media (max-width:700px){.xh{padding:26px 18px;border-radius:22px}.xh-ben small{display:none}.xh-btns .xb{flex:1 1 auto}.xh-lead{text-align:left!important}}
-@media (prefers-reduced-motion:reduce){.xh-win,.xn,.xn-nav{transition:none!important}}
-</style>
-<script>
-(function(){var h=document.getElementById('xn'),b=document.getElementById('xnBurger'),n=document.getElementById('xnNav');if(!h)return;
-var sc=function(){h.classList.toggle('scrolled',window.scrollY>10)};sc();window.addEventListener('scroll',sc,{passive:true});
-var cl=function(){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Mở menu')};
-b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Đóng menu':'Mở menu')});
-n.addEventListener('click',function(e){if(e.target.closest('a'))cl()});document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
-var L=[].slice.call(n.querySelectorAll('a[href^="#"]:not(.xb)'));
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
-['gioi-thieu','tinh-nang','nqg-pdf','cai-dat','tai-ve'].forEach(function(id){var e=document.getElementById(id);if(e)io.observe(e)})}
-})();
-</script>
 
+  // Phiên bản theo version.json
+  fetch('https://raw.githubusercontent.com/admin-vn/nqg-pdf/main/version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var v=j&&(j.version||j.latest);if(!v)return;v=String(v).replace(/^v/i,'').replace(/\s*pro$/i,'');
+    document.querySelectorAll('[data-ver]').forEach(function(e){e.textContent=v});
+  }).catch(function(){});
+
+  // Thống kê: chỉ hiện khi lấy được số thật, quá 6 giây thì ẩn
+  var box=document.getElementById('nqStats');
+  if(box&&window.fetch){
+    var API='https://api.counterapi.dev/v1/nqg-hub-admin-vn/';
+    var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    var g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value};
+    var Y=g('year'),M=g('month'),D=g('day'),K={d:Y+M+D,m:Y+M,y:Y};
+    var fmt=function(n){return Number(n||0).toLocaleString('vi-VN')};
+    var get=function(u){var c=window.AbortController?new AbortController():null;var t=setTimeout(function(){c&&c.abort()},6000);
+      return fetch(u,c?{signal:c.signal}:{}).then(function(r){clearTimeout(t);if(r.status===404)return {count:0};if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||typeof j.count!=='number')throw 0;return j.count})};
+    var seen=false;try{seen=sessionStorage.getItem('nqg-seen-'+K.d)}catch(e){}
+    var ks=['d','m','y'],jobs=[];
+    ks.forEach(function(k){jobs.push(get(API+'v-'+K[k]+(seen?'':'/up')));});
+    ks.forEach(function(k){jobs.push(get(API+'d-'+K[k]));});
+    Promise.all(jobs).then(function(n){
+      try{sessionStorage.setItem('nqg-seen-'+K.d,'1')}catch(e){}
+      var cal='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+      box.innerHTML='<span class="st2"><span class="live" aria-hidden="true"></span>Hôm nay: <b>'+fmt(n[0])+'</b> xem <i></i> <b>'+fmt(n[3])+'</b> tải</span>'+
+        '<span class="st2">'+cal+'Tháng '+(+M)+': <b>'+fmt(n[1])+'</b> xem <i></i> <b>'+fmt(n[4])+'</b> tải</span>'+
+        '<span class="st2">'+cal+'Năm '+Y+': <b>'+fmt(n[2])+'</b> xem <i></i> <b>'+fmt(n[5])+'</b> tải</span>';
+      box.hidden=false;
+    }).catch(function(){box.hidden=true});
+    document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="/releases/latest/download/"]');if(!a)return;
+      ks.forEach(function(k){try{fetch(API+'d-'+K[k]+'/up',{keepalive:true})}catch(e){}})});
+  }
+})();
+</script>
 </body>
 </html>
