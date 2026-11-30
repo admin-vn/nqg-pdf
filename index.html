@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="NQG Software Hub - phần mềm NQG-PDF của Nguyễn Quang Giàu">
+<meta name="author" content="Nguyễn Quang Giàu">
 <link rel="icon" href="nqgpdf.webp" type="image/webp">
 <title>NQG Software Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -450,7 +451,7 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
 .dl-alt{color:#e8e6ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22)}
 .dl-main:hover,.dl-alt:hover{transform:translateY(-2px)}
 .dl-main svg,.dl-alt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.dl-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;font-family:var(--f-mono);font-size:12px;color:#a5a3d6;text-align:left!important}
+.dl-note{white-space:normal;line-height:1.5;margin:0;font-family:var(--f-mono);font-size:12px;color:#a5a3d6;text-align:left!important}
 @media (max-width:640px){.dl-top{flex-direction:column;align-items:flex-start}.dl-info p,.dl-note{white-space:normal}}
 @media (prefers-reduced-motion:reduce){.dlbox{animation:none}}
 
@@ -518,8 +519,7 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
 </style>
 
 <div class="wrap">
-  </head>
-<body>
+  </head><body>
 <header class="nav">
     <div class="bar glass">
       <a class="brand" href="#top"><span class="logo ph" aria-hidden="true"></span><span class="bname"><b>Nguyễn Quang Giàu</b><small>NQG Software Hub</small></span></a>
@@ -581,7 +581,7 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
               </div>
               <a class="dl-main" href="https://github.com/admin-vn/nqg-pdf/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải NQG-PDF-1.1.0-Pro-Setup.exe</a>
               <a class="dl-alt" href="https://github.com/admin-vn/nqg-pdf/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải bản Portable ZIP</a>
-              <p class="dl-note">Không cần quyền quản trị · Không cần Internet · Kiểm tra SHA256 trước khi cài</p>
+              <p class="dl-note">Dung lượng bộ cài: 168 MB · Bản Portable: 209 MB · Đã quét virus bằng Microsoft Defender (30/11/2026), không phát hiện mối đe dọa · Không yêu cầu quyền Administrator</p>
             </div>
           </div>
           <h3 class="gt-h">Những giá trị cốt lõi</h3>
@@ -944,7 +944,8 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
               <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Kiểm tra tính toàn vẹn tệp (SHA256)</h4>
               <p>Trước khi cài, mở PowerShell tại thư mục chứa tệp vừa tải và chạy lệnh:</p>
               <div class="cmd"><code id="cmdHash">Get-FileHash .\NQG-PDF-1.1.0-Pro-Setup.exe -Algorithm SHA256</code><button type="button" id="copyCmd">Sao chép</button></div>
-              <p>So mã nhận được với mã SHA256 đăng kèm từng bản trên trang phát hành GitHub. Trùng khớp nghĩa là tệp nguyên vẹn, không bị sửa đổi trên đường tải.</p>
+              <p class="sha"><b>Setup.exe:</b> <code>97B30FA435875D3128A63F5093FB9C89F62DD5FD0D2EE334CF95E670C4878791</code><br><b>Portable .zip:</b> <code>FAEEDC3C51A164E265B308DF3FB39154FAE30F1C67412C74C0FDA16385461FEA</code></p>
+              <p>So mã nhận được với mã SHA256 ở trên. Trùng khớp nghĩa là tệp nguyên vẹn, không bị sửa đổi trên đường tải.</p>
             </div>
           </div>
           <div class="specs">
@@ -1027,6 +1028,8 @@ document.querySelectorAll('[alt],[aria-label]').forEach(function(e){['alt','aria
 var T=L.map(function(a){return document.querySelector(a.getAttribute('href'))});
 function f(){var y=window.scrollY+120,k=-1;T.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)k=i});L.forEach(function(a,i){a.classList.toggle('on',i===k)})}
 window.addEventListener('scroll',f,{passive:true});f()})();</script>
+
+<style>.sha code{word-break:break-all;font-size:12px}</style>
 
 </body>
 </html>
