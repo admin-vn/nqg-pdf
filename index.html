@@ -574,8 +574,8 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
                   <div class="dl-tags"><span class="t1">v1.1.0</span><span>Windows 10/11 x64</span><span class="t2">Chuẩn NĐ 30</span><span class="t3">Miễn phí</span><span class="t4">11/2026</span></div>
                 </div>
               </div>
-              <a class="dl-main" href="https://github.com/quanggiaudhsphue-cell/nqg-pdf/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải NQG-PDF-1.1.0-Pro-Setup.exe</a>
-              <a class="dl-alt" href="https://github.com/quanggiaudhsphue-cell/nqg-pdf/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải bản Portable ZIP</a>
+              <a class="dl-main" href="https://github.com/admin-vn/nqg-pdf/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải NQG-PDF-1.1.0-Pro-Setup.exe</a>
+              <a class="dl-alt" href="https://github.com/admin-vn/nqg-pdf/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải bản Portable ZIP</a>
               <p class="dl-note">Không cần quyền quản trị · Không cần Internet · Kiểm tra SHA256 trước khi cài</p>
             </div>
           </div>
@@ -1012,7 +1012,7 @@ document.querySelectorAll('.logo.ph,.avatar,.st-ava').forEach(function(e){e.addE
 lb.addEventListener('click',function(){lb.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')})})();</script>
 <script>(function(){var CUR='1.1.0';
-fetch('https://raw.githubusercontent.com/quanggiaudhsphue-cell/nqg-pdf/main/version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+fetch('https://raw.githubusercontent.com/admin-vn/nqg-pdf/main/version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
 var v=(j&&j.version||'').trim();if(!/^\d+(\.\d+)+$/.test(v)||v===CUR)return;
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.nodeValue.indexOf(CUR)>-1)n.nodeValue=n.nodeValue.split(CUR).join(v)}
 document.title=document.title.split(CUR).join(v);
