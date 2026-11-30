@@ -634,6 +634,7 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
           <div class="panel" role="tabpanel" id="cd-1" aria-labelledby="tab-1">
             <p class="intro">NQG-PDF chạy toàn bộ trên CPU của máy văn phòng. Tài liệu đi qua một chuỗi 4 giai đoạn nối tiếp nhau, xử lý xong trang nào giải phóng bộ nhớ trang đó, nên máy cấu hình vừa phải vẫn chạy được tập tài liệu dài.</p>
             <div class="kpis">
+              <div class="k-acc"><b>&gt; 98,5%</b><strong>Độ chính xác tiếng Việt</strong><span>Vượt trội với dấu thanh và chữ scan nghiêng, mờ</span></div>
               <div><b>100%</b><strong>Ngoại tuyến</strong><span>Không cần Internet, không tải mô hình từ mạng</span></div>
               <div><b>0</b><strong>Card đồ họa</strong><span>Chạy trên CPU thông thường, không cần GPU</span></div>
               <div><b>300</b><strong>Trang mỗi lượt</strong><span>Tổng dung lượng tối đa 80 MB</span></div>
@@ -1046,6 +1047,12 @@ window.addEventListener('scroll',f,{passive:true});f()})();</script>
   }).catch(function(){d.parentNode.style.display='none'});
 })();
 </script>
+<style>
+#cd-1 .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+#cd-1 .kpis .k-acc{--c:#f472b6}
+@media (max-width:1100px){#cd-1 .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){#cd-1 .kpis{grid-template-columns:1fr}}
+</style>
 
 </body>
 </html>
