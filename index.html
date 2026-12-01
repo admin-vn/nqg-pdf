@@ -992,7 +992,6 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
     <div class="bar glass">
       <div><b style="color:var(--ink)">NQG Software Hub</b> · Tác giả: Nguyễn Quang Giàu</div>
       <nav><a href="https://admin-vn.github.io/">Trang chủ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#tai-ve">Tải về</a><a href="#nqg-pdf">Bên trong NQG-PDF</a><a href="https://admin-vn.github.io/lich-nhac-viec/">Lịch và nhắc việc</a><a href="#ung-ho">Ủng hộ, liên hệ</a></nav>
-      <div class="nq-stats" id="nqStats"></div>
     </div>
   </footer>
 </div>
@@ -1057,32 +1056,7 @@ window.addEventListener('scroll',f,{passive:true});f()})();</script>
 .nq-stats svg{width:15px;height:15px;fill:none;stroke:#2563eb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:480px){.nq-stats .st{font-size:13px;padding:6px 12px}}
 </style>
-<script>
-(function(){
-  var box=document.getElementById('nqStats'); if(!box) return;
-  var NS='nqg-hub-admin-vn', API='https://api.counterapi.dev/v1/'+NS+'/';
-  var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  var g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value};
-  var Y=g('year'),M=g('month'),D=g('day');
-  var keys={d:Y+M+D,m:Y+M,y:Y};
-  var fmt=function(n){return Number(n||0).toLocaleString('vi-VN')};
-  var cal='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
-  box.innerHTML='<span class="st"><span class="live" aria-hidden="true"></span>Hôm nay: <b id="sv-d">…</b> xem <i></i> <b id="sd-d">…</b> tải</span>'+
-    '<span class="st">'+cal+'Tháng '+(+M)+': <b id="sv-m">…</b> xem <i></i> <b id="sd-m">…</b> tải</span>'+
-    '<span class="st">'+cal+'Năm '+Y+': <b id="sv-y">…</b> xem <i></i> <b id="sd-y">…</b> tải</span>';
-  var hit=function(kind,up){return Promise.all(['d','m','y'].map(function(k){
-      return fetch(API+kind+'-'+keys[k]+(up?'/up':'')).then(function(r){return r.ok?r.json():{count:0}}).then(function(j){
-        var e=document.getElementById('s'+kind+'-'+k); if(e) e.textContent=fmt(j&&j.count);});
-    }))};
-  var seen=false; try{seen=sessionStorage.getItem('nqg-seen-'+keys.d)}catch(e){}
-  hit('v',!seen).then(function(){try{sessionStorage.setItem('nqg-seen-'+keys.d,'1')}catch(e){}}).catch(function(){box.style.display='none'});
-  hit('d',false).catch(function(){});
-  document.addEventListener('click',function(ev){
-    var a=ev.target.closest&&ev.target.closest('a[href*="/releases/"]'); if(!a) return;
-    ['d','m','y'].forEach(function(k){try{fetch(API+'d-'+keys[k]+'/up',{keepalive:true})}catch(e){}});
-  });
-})();
-</script>
+
 <style>
 #cd-1 .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
 #cd-1 .kpis .k-acc{--c:#f472b6}
