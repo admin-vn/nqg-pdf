@@ -669,5 +669,6 @@ var T=L.map(function(a){return document.querySelector(a.getAttribute('href'))});
 function f(){var y=window.scrollY+120,k=-1;T.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)k=i});L.forEach(function(a,i){a.classList.toggle('on',i===k)})}
 window.addEventListener('scroll',f,{passive:true});f()})();</script>
 
+<style>blockquote{font-style:italic!important}</style>
 </body>
 </html>
