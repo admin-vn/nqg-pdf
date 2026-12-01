@@ -598,6 +598,8 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
               <p class="dl-note">Bộ cài: 168 MB · Bản Portable: 209 MB · Không yêu cầu quyền Administrator</p>
             </div>
           </div>
+        </div>
+        <div class="gt gt-full">
           <h3 class="gt-h">Những giá trị cốt lõi</h3>
           <div class="gt-vals">
             <div style="--c:#6443ff"><span class="gv-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><b>Xuất phát từ nhu cầu thực tế</b><p>Giải quyết trực tiếp các công việc thường ngày trong lĩnh vực hành chính, tổ chức cán bộ và quản lý văn phòng.</p></div>
@@ -1143,6 +1145,17 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
 .hero-main h1{font-size:clamp(1.7rem,3.2vw,2.55rem)!important}
 .btn.primary.hb-dl{background:linear-gradient(135deg,#16a34a,#22c55e)!important;box-shadow:0 12px 24px -12px rgba(22,163,74,.7)!important}
 @media (max-width:640px){.hero-main .badges.hb{grid-template-columns:1fr 1fr!important}.hero-main .badges.hb .badge{grid-template-columns:32px 1fr;padding:10px!important}.hero-main .badges.hb i{width:32px;height:32px}.hero-main .badges.hb b{font-size:1.1rem!important}}
+</style>
+<style>.story .gt-full{grid-column:1/-1;margin-top:-6px}
+.story .gt-full .gt-h:first-child{margin-top:0}
+#gioi-thieu .story .gt-full .gt-feats{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}
+#gioi-thieu .story .gt-full .gt-feats>div{grid-column:span 2!important}
+#gioi-thieu .story .gt-full .gt-feats>div:nth-child(5){grid-column:span 4!important}
+#gioi-thieu .story .gt-full .gt-vals>div{gap:4px!important}
+.story .gt-full .gt-feats>div{padding:12px 14px!important}
+.story .gt-full .gt-vals>div{padding:12px!important}
+@media (max-width:1000px){#gioi-thieu .story .gt-full .gt-feats{grid-template-columns:1fr 1fr!important}#gioi-thieu .story .gt-full .gt-feats>div{grid-column:auto!important}#gioi-thieu .story .gt-full .gt-feats>div:nth-child(5){grid-column:1/-1!important}}
+@media (max-width:640px){#gioi-thieu .story .gt-full .gt-feats{grid-template-columns:1fr!important}}
 </style>
 </body>
 </html>
