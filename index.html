@@ -547,17 +547,18 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
   <main id="top">
     <div class="hero">
       <div class="hero-main glass rise">
-        <p class="eyebrow">Phần mềm văn phòng · Chạy ngoại tuyến</p>
-        <h1>Bộ công cụ văn phòng <span class="g">nhanh hơn, chuẩn hơn, an toàn hơn</span></h1>
-        <p class="lead">Tập hợp các phần mềm tiện ích được phát triển từ nhu cầu công việc thực tế, giúp cán bộ, viên chức số hóa tài liệu, xử lý PDF, soạn thảo văn bản, quản lý dữ liệu và tự động hóa các nghiệp vụ văn phòng. Hoạt động trực tiếp trên máy tính, ưu tiên bảo mật dữ liệu nội bộ và tối ưu hiệu quả công việc.</p>
-        <div class="badges">
-          <div class="badge"><b>100%</b><span>chạy ngoại tuyến</span></div>
-          <div class="badge"><b>0 đ</b><span>miễn phí cho cộng đồng</span></div>
-          <div class="badge"><b>NĐ 30</b><span>hỗ trợ chuẩn hóa văn bản hành chính</span></div>
+        <p class="eyebrow">NQG-PDF 1.1.0 Pro · Chạy ngoại tuyến</p>
+        <h1>Số hóa tài liệu <span class="g">nhanh hơn, chuẩn hơn, an toàn hơn</span></h1>
+        <p class="lead">Chuyển PDF và ảnh scan sang Word, Excel tiếng Việt, tái tạo bảng biểu, chuẩn hóa thể thức văn bản theo Nghị định 30 và 29 công cụ xử lý PDF. Xử lý ngay trên máy tính, không tải tài liệu lên máy chủ bên ngoài.</p>
+        <div class="badges hb">
+          <div class="badge" style="--c:#16a34a;--c2:#4ade80"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><b>Offline</b><span>xử lý trên máy tính</span></div>
+          <div class="badge" style="--c:#db2777;--c2:#f472b6"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg></i><b>0 đ</b><span>miễn phí cho cộng đồng</span></div>
+          <div class="badge" style="--c:#2554e8;--c2:#60a5fa"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></i><b>NĐ 30</b><span>chuẩn hóa văn bản hành chính</span></div>
+          <div class="badge" style="--c:#7c3aed;--c2:#c084fc"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></i><b>29</b><span>công cụ xử lý PDF</span></div>
         </div>
         <div class="cta">
-          <a class="btn primary" href="#tai-ve">Tải NQG-PDF</a>
-          <a class="btn ghost" href="#lien-he">Liên hệ, góp ý</a>
+          <a class="btn primary hb-dl" href="#tai-ve">Tải NQG-PDF miễn phí</a>
+          <a class="btn ghost" href="https://admin-vn.github.io/#lien-he">Liên hệ, góp ý</a>
         </div>
       </div>
     </div>
@@ -1129,5 +1130,18 @@ if(!seen){fetch(API+"v-all/up").then(function(){try{sessionStorage.setItem("nqg-
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[download],a[href*=\"/releases/\"],a[href$=\".exe\"],a[href$=\".zip\"]");if(!a)return;try{fetch(API+"d-all/up",{keepalive:true})}catch(e){}});})();
 </script>
 <style>.gt-tag{margin:6px 0 0;font-weight:800;font-size:clamp(1.02rem,1.8vw,1.22rem);color:var(--ink,#1b1f3b)}.gt-tag span{background:linear-gradient(90deg,#2554e8,#7c3aed 55%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}</style>
+<style>
+.hero-main .badges.hb{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;align-self:center!important}
+.hero-main .badges.hb .badge{position:relative;overflow:hidden;display:grid!important;grid-template-columns:38px 1fr;column-gap:10px;align-items:center;align-content:center;padding:12px 12px!important;min-height:0!important;border-radius:16px!important;border:1.5px solid color-mix(in srgb,var(--c) 30%,#e3e8f4)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 11%,#fff),#fff 70%)!important;box-shadow:0 12px 24px -20px var(--c)!important}
+.hero-main .badges.hb .badge:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--c),var(--c2))}
+.hero-main .badges.hb i{grid-row:1/3;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 6px 14px -6px var(--c)}
+.hero-main .badges.hb i svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-main .badges.hb b{font-size:1.35rem!important;line-height:1.1;color:var(--c)!important;background:none!important;-webkit-text-fill-color:var(--c)!important;min-width:0!important}
+.hero-main .badges.hb span{font-size:12.5px;line-height:1.3;color:#4b5470}
+.hero-main>.badges.hb{grid-row:3/5}
+.hero-main h1{font-size:clamp(1.7rem,3.2vw,2.55rem)!important}
+.btn.primary.hb-dl{background:linear-gradient(135deg,#16a34a,#22c55e)!important;box-shadow:0 12px 24px -12px rgba(22,163,74,.7)!important}
+@media (max-width:640px){.hero-main .badges.hb{grid-template-columns:1fr 1fr!important}.hero-main .badges.hb .badge{grid-template-columns:32px 1fr;padding:10px!important}.hero-main .badges.hb i{width:32px;height:32px}.hero-main .badges.hb b{font-size:1.1rem!important}}
+</style>
 </body>
 </html>
